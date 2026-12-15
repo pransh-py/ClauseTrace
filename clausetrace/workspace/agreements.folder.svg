@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 565" width="1200" height="1130" fill="none">
+<defs>
+ <linearGradient id="cloth" x2=".7" y2="1"><stop stop-color="#265d4f"/><stop offset="1" stop-color="#113c31"/></linearGradient>
+ <pattern id="weave" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M1 0V8" stroke="#ecda96" stroke-width=".9" opacity=".54"/></pattern>
+ <filter id="desk" x="-35%" y="-35%" width="170%" height="180%"><feDropShadow dx="0" dy="16" stdDeviation="13" flood-color="#173329" flood-opacity=".32"/></filter>
+ <filter id="page"><feDropShadow dx="0" dy="1" stdDeviation="3" flood-color="#203c31" flood-opacity=".35"/></filter>
+ <clipPath id="seam"><rect width="380" height="222" rx="16"/></clipPath>
+</defs>
+<g transform="rotate(-7 300 285)" filter="url(#desk)">
+ <path fill="#143e33" d="M113 134q0-14 14-14h122q13 0 21 10l10 13h188q19 0 19 18v305H113z"/>
+ <g filter="url(#page)">
+  <rect x="153" y="95" width="316" height="361" rx="7" fill="#e9e4ce" transform="rotate(13 311 275)"/>
+  <rect x="128" y="82" width="317" height="365" rx="7" fill="#fffdf4" transform="rotate(-3 285 265)"/>
+  <g transform="rotate(5 306 272)">
+   <rect x="149" y="95" width="318" height="368" rx="7" fill="#fffffc"/>
+   <g transform="translate(149 95) scale(1.06)">
+<g stroke="#c5b796" stroke-width="1.5"><path d="M28 105h244M28 219h244"/></g>
+<path stroke="#325547" stroke-width="6" d="M29 48h104m-104 16h78"/>
+<path stroke="#d2d1c6" stroke-width="3" d="M29 125h235m-235 13h210m-210 13h239m-239 13h186m-186 13h225m-225 13h123"/>
+<path stroke="#ddcc83" opacity=".65" stroke-width="9" d="M28 151h77"/>
+<path stroke="#d2d1c6" stroke-width="3" d="M29 241h223m-223 13h237m-237 13h193m-193 13h120"/>
+<path stroke="#395d53" stroke-width="1.5" d="M211 63c38-46 42-28 19 3s-11-11 3-7c4 2-2 14 5 8 13-9 4 4 21-7m-42 16 53-10"/>
+
+   </g>
+   <path stroke="#b49556" stroke-width="3.2" d="M198 146V76a10 10 0 0 0-20 0v63a6.5 6.5 0 0 0 13 0V88"/>
+  </g>
+ </g>
+ <g transform="translate(110 270)" filter="url(#page)">
+  <rect width="380" height="222" rx="16" fill="url(#cloth)" stroke="#628a78"/>
+  <g clip-path="url(#seam)"><path d="M72 230C225 207 191 47 381 85V230" fill="url(#weave)"/><path d="M130 230C260 170 301 45 381 51V230" fill="url(#weave)"/></g>
+  <g transform="translate(34 37) scale(1.18)"><path d="M4 7 18 1l14 6-14 6z" fill="#b1efc1"/><path d="m4 12 14 6 14-6v6l-14 6-14-6z" fill="#70d6b4"/><path d="m4 23 14 6 14-6v6l-14 6-14-6z" fill="#e0edb0"/></g>
+ </g>
+</g></svg>

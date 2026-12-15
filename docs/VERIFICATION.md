@@ -399,3 +399,22 @@ The already-running loopback preview on 8047 accepted an original and amendment 
 **APPROVE** for local, supervised public-document review on application and harness fingerprint `908250b708fa938b151e02b17afe4b21418eb19b7d4c5ab052c8bfd881a2fb9e`. **REQUEST CHANGES** for unattended decisions or confidential use. The final replay had 13 complete answers, six partial, one wrong subsection without a warning, and ten requests for manual review. The score for complete answers stayed 13/30. This is a small custom evaluation. It is separate from the registered official results. In particular, the 84.12% ContractNLI result cannot be applied to these uploads.
 
 The final project suite had 390 passing tests. Both protocol hashes and the archived evidence report pair verified. The specific reader test file also passed all 15 tests in an unpacked source-only distribution. The offline results page was inspected at desktop and mobile widths. Its filters, 30 entries and 60 response links were verified. The study lacks signed PDF, scan and private-document coverage. Physical erasure, automatic legal decisions, external deployment and publication were outside this verification.
+
+## Agreement walkthrough
+
+The review opens a real [LogicBio and Alexion SEC exhibit](https://www.sec.gov/Archives/edgar/data/899866/000110465922109684/tm2228330d3_ex99-d4.htm). Its two text exports must match the SHA-256 values in [the public fixture manifest](../tests/fixtures/nda_examples.json). This previously inspected example illustrates the workflow. It does not contribute to either accuracy study.
+
+With the document service running on port 8047, install Chrome, Playwright for Node and FFmpeg with libx264. Prepare the exact exports described in [the agreement guide](AGREEMENTS.md) under `.local/nda-examples/logicbio-alexion`. A different directory can be supplied through `CT_PUBLIC_PAIR`. A mismatched export stops capture.
+
+```sh
+make scorecard
+make check-agreements PORT=8047
+node media/walkthrough.cjs --rehearse
+node media/walkthrough.cjs
+```
+
+The rehearsal exercises the actual file inputs and HTTP requests with shortened pauses and writes inspection frames. The full run records the Chrome content area at 1920 × 1080, 24 frames per second, using the live browser clock. A pointer follows mouse events because headless Chrome omits the system pointer. Browser chrome, native file dialogs, microphone and camera are outside the capture. Playwright supplies the two verified files through the file chooser events. Neither the answer service nor the results page is intercepted.
+
+The recorder checks the source file and section for every answer, the change in section 4.2 on consecutive dates, the three-step source path, the court clause in section 6.4, review closure and the study page. The MP4 is finalized only after those checks pass. The accompanying JSON contains elapsed times and action names. Use a fresh `CT_FOOTAGE` directory to keep another take. The default is `output/video`.
+
+The benchmark page reads verified aggregate reports. Only the separate free-form study reads the manual audit totals in [the upload report](WEB-READER.md). Changing the interface does not rerun the frozen benchmark. See [the evaluation protocol](../benchmark/evidence/README.md) for reproduction.

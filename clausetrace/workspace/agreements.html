@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
-<meta name="theme-color" content="#e8e8e3">
+<meta name="theme-color" content="#f7f7f2">
 <meta name="description" content="Compare an NDA with amendments on this computer.">
 <title>Agreement review · ClauseTrace</title>
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
@@ -17,33 +17,43 @@
 <script src="/workspace/agreements.js" defer></script>
 </head>
 <body>
-<header><div class="wrap frame top">
+<header class="nav"><div class="wrap frame top">
 <a class="skip" href="#main">Skip to agreement</a>
 <a class="brand" href="/" aria-label="ClauseTrace home"><img width="32" height="32" src="/assets/mark.svg" alt="">ClauseTrace</a>
-<div class="session"><a class="quiet" id="demo" href="/?view=desk">Calpine demo</a>
+<div class="session"><a class="quiet" id="demo" href="/assets/study/index.html">Benchmark
+<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
 <span id="remaining" role="timer" hidden></span><button class="quiet" hidden id="end">End review</button></div>
 </div></header>
-<main class="frame" id="main" tabindex="-1">
+<main id="main" tabindex="-1">
 <section id="picker" data-enter>
-<div class="wrap">
-<h1>Review an NDA</h1>
-<form id="files">
-<div class="slot">
-<div><strong>Original agreement</strong><p id="filename">PDF, DOCX or TXT · 8 MiB per file</p></div>
-<button type="button" id="choose" class="btn alt">Choose NDA</button><input id="base" type="file" accept=".txt,.docx,.pdf" hidden aria-label="Choose NDA">
-</div>
-<div class="slot">
-<div><strong>Amendments</strong><p>Optional · Up to 11 files</p></div>
-<button type="button" id="add" class="btn alt">Add amendments</button><input id="changes" type="file" accept=".txt,.docx,.pdf" multiple hidden aria-label="Add amendments">
-</div>
+<div class="wrap frame uploadScreen">
+<div class="hero-text uploadForm">
+<h1>Review an <em>NDA</em></h1>
+<form id="files" method="post" action="/api/agreements">
+<button type="button" id="choose" class="pickFile">
+<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg>
+<span id="filename">Choose NDA</span></button>
+<input id="base" type="file" accept=".txt,.docx,.pdf" hidden aria-label="Choose NDA">
+<div id="selection" hidden>
 <ul id="names"></ul>
-<p class="note">Use public or redacted copies from the same deal. This computer processes the files and removes the temporary database when you end the review. Secure erasure hasn’t been verified.</p>
-<button class="btn" id="start" disabled>Review documents</button>
+<button type="button" id="add"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add amendments</button>
+<input id="changes" type="file" accept=".txt,.docx,.pdf" multiple hidden aria-label="Add amendments">
+<button class="btn" id="start" disabled>Review documents<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+</div>
+<p id="formats">PDF, DOCX or TXT &nbsp;·&nbsp; Up to 8 MiB per file</p>
 </form>
+<details class="privacy"><summary><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Use public or redacted copies only</summary>
+<p>Files are processed on this computer. Ending the review removes the temporary database. Secure erasure hasn’t been verified.</p>
+</details>
+</div>
+<div class="deskVisual" data-visual>
+<img class="folio" id="folio" src="/workspace/agreements.folder.svg" alt="" width="600" height="565">
+<div id="previewPaper" hidden><div id="previewTabs"></div><div id="previewBody" tabindex="0"></div></div>
+</div>
 </div>
 </section>
 <p id="feedback" role="status" aria-live="polite"></p>
-<section id="reviewView" hidden>
+<section id="reviewView" class="frame" hidden>
 <div class="intro"><h1 id="matter"></h1><div class="changeFiles"><button class="btn alt" id="append" type="button">Add amendment</button>
 <input hidden id="more" type="file" multiple accept=".txt,.docx,.pdf" aria-label="Add to this review">
 <button class="quiet" id="edit">Change files</button></div></div>
@@ -78,7 +88,7 @@
 <div id="options"></div></details>
 <p class="note">This request stays in this review. Adding amendments or changing dates rechecks its sources. No access is granted.</p>
 </div>
-<textarea id="question" required minlength="3" maxlength="600" rows="2" spellcheck="false"></textarea>
+<textarea id="question" required minlength="3" maxlength="600" rows="2" placeholder="Ask about a clause, deadline or exception" spellcheck="false"></textarea>
 <div class="askRow">
 <select id="mode" aria-label="Review mode">
 <option value="question">Find an answer</option>

@@ -38,7 +38,7 @@ const question = 'How much time do we have to destroy copies after a written req
     const amendmentLink=panel.locator('.boundLinks details').filter({hasText:'Revision.txt'});
     await amendmentLink.locator('summary').click();
     assert.match(await amendmentLink.innerText(),/seven business days/);
-    await amendmentLink.getByRole('button').click();
+    await amendmentLink.getByRole('button',{name:'Open full passage'}).click();
     assert.match(await panel.innerText(),/Revision.txt/);
     await page.setViewportSize({width:320,height:800});
     const early=await ask('As of 2025-03-11, '+question,/thirty days/);

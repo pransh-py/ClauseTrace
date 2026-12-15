@@ -129,7 +129,6 @@ const Impact=(()=>{
     if(data.documents.length>1){
       const all=data.documents.slice(1).map((_,i)=>i+1), original=data.excluded.length===all.length;
       container.append(el('h3','Amendments'),
-        el('p','Track a request against the original, then restore the amendments to see its impact.','note'),
         button(original?'Restore all amendments':'Preview original only',()=>{
           if(ready())run('Rechecking requests…',()=>({exclude:original?[]:all}),render);
         }));

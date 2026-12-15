@@ -50,3 +50,11 @@ def test_incomplete_followup_does_not_publish_fallback_as_current(tmp_path):
     with pytest.raises(ValueError):
         write(report,dest,evidence)
     assert not dest.exists()
+
+
+def test_upload_summary_is_separate_and_uses_the_recorded_manual_review():
+    from scripts.scorecard import upload_results
+    text=upload_results()
+    for term in ("Free-form questions","13 of 30","5 wrong","1 wrong","10 for review"):
+        assert term in text
+    assert "ContractNLI" in text

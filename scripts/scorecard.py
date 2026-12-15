@@ -3,6 +3,7 @@ from hashlib import sha256
 from html import escape
 from pathlib import Path
 import json
+import re
 from tempfile import TemporaryDirectory
 
 from scripts.package import ROOT, verified_report
@@ -19,7 +20,7 @@ def comparison(data, arm, name):
     pairs=" · ".join(f"{delta[key]:,} {single if delta[key]==1 else key}"
                     for key,single in (("wins","win"),("losses","loss"),("ties","tie")))
     return f"""<section class="panel padded">
-      <h2>Graph minus {name}</h2>
+      <h2>Graph vs. {name}</h2>
       <p class="delta">{points(delta['accuracy_difference'])}</p>
       <p>{pairs}</p>
       <p class="note">95% interval from {points(lo)} to {points(hi)}.{note}</p>
@@ -54,6 +55,28 @@ def table(arms):
       <th scope="col">Graph</th></tr></thead><tbody>"""+"".join(rows)+"</tbody></table></div>"
 
 
+def upload_results():
+    """Render the separate human audit only when its published totals are available."""
+    source=ROOT/"docs/WEB-READER.md"
+    if not source.exists():
+        return ""
+    report=source.read_text(encoding="utf-8")
+    rows=[]
+    for heading,title in (("First try","First attempt"),("Replay after safeguards","Same questions after safeguards")):
+        text=report.partition("### "+heading+"\n")[2].partition("\n### ")[0]
+        total=re.search(r"^\| Total \|(?: \d+ \|){5}$",text,re.MULTILINE)
+        if not total:
+            return ""
+        counts=[int(x) for x in total.group().split("|")[2:-1]]
+        full,partial,wrong,declined,review=counts
+        rows.append(f"""<div><h3>{title}</h3><strong>{full} of {sum(counts)} complete</strong>
+          <p>{partial} partial · {wrong} wrong · {declined} declined · {review} for review</p></div>""")
+    return f"""<section class="uploadStudy"><h2>Free-form questions</h2>
+      <p>Reviewers scored answers across ten public NDA files and their amendments.
+      This small study is separate from ContractNLI. The replay uses the same documents and questions.</p>
+      <div class="attempts">{''.join(rows)}</div></section>"""
+
+
 def results(data):
     if data is None:
         return """<div class="panel padded"><h2>No verified score in this build</h2>
@@ -69,7 +92,12 @@ def results(data):
         line=(f"The graph pipeline answered {graph['correct']:,} questions correctly. "
               f"Vector search answered {dense['correct']:,} and reranked hybrid answered "
               f"{data['arms']['hybrid']['correct']:,}.")
-    return f"""<p class="finding">{line} The graph retrieved the full annotated evidence in
+    scores="".join(
+        f'<div><dt>{name}</dt><dd>{data["arms"][key]["accuracy"]:.2%}</dd></div>'
+        for key,name in (("dense","Vector"),("hybrid","Hybrid"),("graph","Graph"))
+    )
+    return f"""<dl class="scores" aria-label="Accuracy">{scores}</dl>
+    <p class="finding">{line} The graph retrieved the full annotated evidence in
       {graph['complete_evidence_coverage']:.2%} of checks with evidence, compared with
       {dense['complete_evidence_coverage']:.2%} for vector search.</p>
     <div class="paired">
@@ -78,15 +106,16 @@ def results(data):
     <p class="note">A win means the graph alone was right in that pair. Ties include shared mistakes.
       Intervals use 2,000 paired draws of whole agreements. Each pp is one percentage point.</p>
     {table(data["arms"])}
+    <p class="costNote">Mean latency includes retrieval, inference and validation. The last two rows include setup.
+      API charges exclude hardware, energy and hosting.</p>
+    <details class="methodNotes"><summary>How the numbers were calculated</summary>
     <p><strong>Training majority</strong> got {ref['correct']:,} right ({ref['accuracy']:.2%}).
       This reference always uses the most common training label per hypothesis. It reads no agreement.</p>
     <p>Graph paths supplied passages for {audit['graph_augmented']:,} checks. The graph and hybrid selections
       differed on {audit['changed']:,} checks. Full evidence measures retrieval of every annotated span
       on checks with evidence. It does not measure answer accuracy.</p>
-    <p class="note">Latency includes retrieval, inference and validation. The last two rows allocate setup across
-      all questions. The dollar figure covers metered API charges. Local hardware, energy and hosting are unpriced.
-      Measurements vary with load on the shared Apple Silicon host.</p>
-    <details><summary>Run manifest SHA-256</summary><code>{escape(data['manifest_sha256'])}</code></details>"""
+    <p>Hardware, energy and hosting are unpriced. Measurements vary with load on the shared Apple Silicon host.</p>
+    <p>Run manifest SHA-256<br><code>{escape(data['manifest_sha256'])}</code></p></details>"""
 
 
 def page(data,followup=False):
@@ -98,14 +127,13 @@ def page(data,followup=False):
         audit=data["context_audit"]
         matched=audit["with_matching_citation"]["graph"]
         evidence=data["arms"]["graph"]["annotated_questions"]
-        context=f"""<p>Following graph links changed {audit['answer_changed']} answers compared with hybrid.
+        context=f"""<section><h2>Graph evidence on ContractNLI</h2><p>Following graph links changed {audit['answer_changed']} answers compared with hybrid.
         The graph found all supporting passages on {audit['evidence_gained']} checks
         where hybrid missed some. It lost complete coverage on {audit['evidence_lost']} others.
         On {matched:,} of {evidence:,} checks with sources, it returned the right answer
         and cited at least one passage marked by the annotators.</p>
-        <p>These results cover the 17 fixed statements in the local NDA checklist.
-        Free-form questions and amendment history need separate testing.
-        <a class="plain" href="/assets/study/original.html">See the first run on this split</a>.</p>"""
+        <p>These results cover the 17 fixed statements in the NDA checklist.
+        <a class="plain" href="/assets/study/original.html">See the first run on this split</a>.</p></section>"""
         method="""<p><strong>Hybrid</strong> combines vector and keyword search. A ranker trained
         on the 423 training agreements selects passages for the reader.</p>
         <p><strong>Graph</strong> uses that same ranker and follows SelfGraph links in HydraDB.
@@ -132,8 +160,9 @@ def page(data,followup=False):
 <a class="quiet" href="/?view=check">Check a claim</a></div></header>
 <main class="frame study">
 <h1>ContractNLI</h1>
-<p>The official test split covers 123 agreements and 17 statements per agreement. Each method answers 2,091 questions. Failed checks count as wrong.</p>
+<p>Accuracy on the official test split across 123 agreements, 17 statements each and 2,091 checks per method. Failed checks count as wrong.</p>
 {results(data)}
+{upload_results() if followup else ""}
 {context}
 <section class="panel padded"><h2>Retrieval methods</h2>
 <p><strong>Vector</strong> ranks BGE passage windows by cosine similarity.</p>

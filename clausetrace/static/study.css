@@ -1,22 +1,27 @@
-.top{justify-content:space-between}
-.study{max-width:990px;display:grid;grid-template-columns:minmax(0,1fr);gap:24px;padding-top:58px;margin-bottom:60px}
+:root{--ground:#f7f7f2;--ink:#172e29;--muted:#54655f;--pine:#164e3f;--selected:#e4efe6;--line:#d8dfd9}
+body{background:var(--ground)}
+header{background:transparent;border:none}
+.top{justify-content:space-between;width:min(1280px,88%);height:78px;margin-inline:auto}
+.brand img{background:var(--ink)}
+
+.study{max-width:1040px;display:grid;grid-template-columns:minmax(0,1fr);gap:24px;padding-top:30px;margin-bottom:60px}
 .study h1{font-size:clamp(38px,5vw,72px);letter-spacing:-.05em;line-height:1.04}
 .study p{max-width:78ch;line-height:1.55}
-.study h1+p{font-size:19px;max-width:70ch}
+.study h1+p{font-size:19px;max-width:75ch}
 .study h2{font-size:29px;font-weight:400}
 .study section>p,.study section>.flex{margin-top:14px}
 .study code{overflow-wrap:anywhere;white-space:normal;font-size:13px}
-.study .finding{max-width:100%;padding:12px 0 12px 22px;border-left:3px solid var(--brass);font-size:21px;margin-top:8px}
-.paired{display:grid;grid-template-columns:1fr 1fr;margin:8px 0 0;background:var(--ink);color:var(--paper);border-radius:14px}
-.padded{padding:28px}
-.paired section+section{border-left:1px solid #ffffff30}
-.paired .note{color:#d9d7c8}
+.study .finding{max-width:100%;font:21px/1.45 Georgia,serif}
+.paired{display:grid;grid-template-columns:1fr 1fr;margin:8px 0 0;background:transparent;border-block:1px solid var(--line)}
+.padded{padding:20px}
+.paired section+section{border-left:1px solid var(--line)}
+.paired .note{color:var(--muted)}
 .paired h2{font-size:18px;font-weight:400}
-.paired .delta{font:400 44px/1 var(--font-display);letter-spacing:-.04em;color:#e4d957;font-variant-numeric:tabular-nums}
+.paired .delta{font:400 44px/1 var(--font-display);letter-spacing:-.04em;color:var(--pine);font-variant-numeric:tabular-nums}
 .score-table{margin:12px 0 18px;border-block:1px solid #c7c5bc}
 .score-table table{width:100%;border-collapse:collapse;font-size:16px;font-variant-numeric:tabular-nums}
 .score-table caption{text-align:left;padding:28px 0 20px;font:400 24px var(--font-display);letter-spacing:-.025em}
-.score-table td,.score-table th{padding:13px 16px;text-align:right;border-top:1px solid #d0cec3;font-weight:400}
+.score-table td,.score-table th{padding:10px 16px;text-align:right;border-top:1px solid #d0cec3;font-weight:400}
 .score-table th:first-child{text-align:left;padding-left:0;font-weight:500}
 .score-table td:last-child,.score-table th:last-child{background:var(--selected)}
 .score-table tbody tr:first-child td{font-size:20px;font-weight:500}
@@ -28,7 +33,7 @@
  .study{gap:16px;padding-top:30px}
  .study h1+p,.study .finding{font-size:17px}
  .paired{grid-template-columns:1fr}
- .paired section+section{border-left:0;border-top:1px solid #ffffff30}
+ .paired section+section{border-left:0;border-top:1px solid var(--line)}
  .study .padded{padding:20px}
  .score-table table{font-size:14px;table-layout:fixed}
  .score-table th:first-child{width:30%}
@@ -37,3 +42,23 @@
  .score-table tr:nth-last-child(-n+2) td{font-size:12px}
 }
 @media(max-width:380px){.score-table tr:nth-last-child(-n+2) td{font-size:10px}.score-table table{font-size:13px}.score-table tbody tr:first-child td{font-size:14px}.top .quiet{font-size:12px}}
+
+.scores,.attempts{margin:4px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.scores dt{font-size:19px;color:var(--muted)}
+.scores dd,.attempts strong{font:450 clamp(38px,5.4vw,72px)/1.15 var(--font-display);letter-spacing:-.05em;margin:4px 0 0;font-variant-numeric:tabular-nums}
+.scores div:last-child dd,.scores div:last-child dt{color:var(--pine);font-weight:600}
+.study .panel{box-shadow:none;border-radius:0;background:none}
+.study .note,.study .costNote,.attempts p{color:var(--muted)}
+.study .costNote{margin-top:-25px}
+.methodNotes summary{min-height:44px;padding:10px 0;color:var(--pine)}
+.uploadStudy{padding:32px 0;border-block:1px solid var(--line)}
+.attempts{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:28px}
+.attempts strong{display:block;font-size:clamp(26px,3vw,38px);letter-spacing:-.035em;margin:8px 0}
+@media(max-width:650px){
+ .top{padding:0;width:calc(100% - 36px)}
+ .brand{font-size:21px}
+ .scores{gap:6px}
+ .scores dt{font-size:15px}
+ .scores dd{font-size:clamp(22px,7.5vw,38px)}
+ .attempts{grid-template-columns:1fr}
+}
