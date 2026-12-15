@@ -30,11 +30,13 @@ const question = 'How much time do we have to destroy copies after a written req
     await page.locator('#reviewView').waitFor();
     await ask(question,/thirty days/);
     await page.locator('#more').setInputFiles(amendment);
-    await page.locator('#timeline').getByText(/2025/).first().waitFor();
+    await page.locator('#date1:enabled').waitFor({state:'attached'});
     assert.equal(await panel.locator('.directText').count(),0);
     const answer=await ask(question,/seven business days/);
     assert.deepEqual(answer.citations[0].sources.map(x=>x.file),[1,2,1]);
     assert.equal(await panel.locator('.boundLinks summary').count(),2);
+    assert.equal(await page.locator('#timeline').isVisible(),false);
+    assert(await page.locator('#backToChanges').isVisible());
     const amendmentLink=panel.locator('.boundLinks details').filter({hasText:'Revision.txt'});
     await amendmentLink.locator('summary').click();
     assert.match(await amendmentLink.innerText(),/seven business days/);

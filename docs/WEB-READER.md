@@ -2,7 +2,7 @@
 
 Run `make local PORT=8047` on Apple Silicon with Docker, then open [the review](http://127.0.0.1:8047/agreements). The first setup may fetch public model weights and the pinned training split. Once the weights exist, the startup check verifies the existing checkpoint. Use public or redacted copies. This loopback service does not enable customer uploads on the public demo.
 
-Upload the original and the amendments as separate files. PDF, DOCX and UTF-8 TXT share the [same limits and date checks](AGREEMENTS.md). Select **Find an answer** and ask one question in ordinary English. A changed date persists until you change it again. Select the original date or today's date explicitly when switching back.
+Upload the original and the amendments as separate files. PDF, DOCX and UTF-8 TXT share the [same limits and date checks](AGREEMENTS.md). Select **Question** and ask one question in ordinary English. A changed date persists until you change it again. Select the original date or today's date explicitly when switching back.
 
 ## What happens when the deadline changes
 

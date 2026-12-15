@@ -43,22 +43,18 @@ header{background:transparent;border:none}
 }
 @media(max-width:380px){.score-table tr:nth-last-child(-n+2) td{font-size:10px}.score-table table{font-size:13px}.score-table tbody tr:first-child td{font-size:14px}.top .quiet{font-size:12px}}
 
-.scores,.attempts{margin:4px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.scores{margin:4px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .scores dt{font-size:19px;color:var(--muted)}
-.scores dd,.attempts strong{font:450 clamp(38px,5.4vw,72px)/1.15 var(--font-display);letter-spacing:-.05em;margin:4px 0 0;font-variant-numeric:tabular-nums}
+.scores dd{font:450 clamp(38px,5.4vw,72px)/1.15 var(--font-display);letter-spacing:-.05em;margin:4px 0 0;font-variant-numeric:tabular-nums}
 .scores div:last-child dd,.scores div:last-child dt{color:var(--pine);font-weight:600}
 .study .panel{box-shadow:none;border-radius:0;background:none}
-.study .note,.study .costNote,.attempts p{color:var(--muted)}
+.study .note,.study .costNote{color:var(--muted)}
 .study .costNote{margin-top:-25px}
 .methodNotes summary{min-height:44px;padding:10px 0;color:var(--pine)}
-.uploadStudy{padding:32px 0;border-block:1px solid var(--line)}
-.attempts{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:28px}
-.attempts strong{display:block;font-size:clamp(26px,3vw,38px);letter-spacing:-.035em;margin:8px 0}
 @media(max-width:650px){
  .top{padding:0;width:calc(100% - 36px)}
  .brand{font-size:21px}
  .scores{gap:6px}
  .scores dt{font-size:15px}
  .scores dd{font-size:clamp(22px,7.5vw,38px)}
- .attempts{grid-template-columns:1fr}
 }

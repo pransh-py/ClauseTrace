@@ -19,6 +19,7 @@ const results=fs.existsSync(report)?JSON.parse(fs.readFileSync(report,"utf8")):n
       await p.goto(site+"assets/study/index.html",{waitUntil:"networkidle"});
       await p.getByRole("heading",{name:"ContractNLI",exact:true}).waitFor();
       assert.equal(await p.locator(".eyebrow").count(),0);
+      assert.equal(await p.locator(".uploadStudy").count(),0);
       assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
       assert.equal(await p.locator("script").count(),0);
       assert.equal(await p.locator("table").count(),results?1:0);

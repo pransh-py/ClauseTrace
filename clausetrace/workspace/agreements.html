@@ -20,7 +20,10 @@
 <header class="nav"><div class="wrap frame top">
 <a class="skip" href="#main">Skip to agreement</a>
 <a class="brand" href="/" aria-label="ClauseTrace home"><img width="32" height="32" src="/assets/mark.svg" alt="">ClauseTrace</a>
-<div class="session"><a class="quiet" id="demo" href="/assets/study/index.html">Benchmark
+<div class="session">
+<button id="architecture" class="quiet" type="button" aria-controls="how" aria-expanded="false">How it works</button>
+<button id="returnHome" class="quiet" type="button" hidden>← Back to review</button>
+<a class="quiet" id="demo" href="/assets/study/index.html">ContractNLI
 <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
 <span id="remaining" role="timer" hidden></span><button class="quiet" hidden id="end">End review</button></div>
 </div></header>
@@ -52,27 +55,86 @@
 </div>
 </div>
 </section>
+<section id="how" class="frame" hidden aria-labelledby="architectureTitle">
+<h1 id="architectureTitle" tabindex="-1">How ClauseTrace works</h1>
+<div class="pipeline">
+<div class="queryIn">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-8l-6 4zM8 8h8M8 12h5"/></svg>
+Question and review date
+</div>
+<ol class="stages">
+<li>
+<svg class="flowSymbol" viewBox="0 0 120 120" aria-hidden="true">
+<g transform="rotate(-12 54 65)"><rect x="21" y="22" width="64" height="81" rx="5" fill="#e4e9d7"/><path d="M34 37h30M34 48h34M34 58h30"/></g>
+<g transform="rotate(5 70 64)"><path fill="#fffefa" d="M47 14h35l20 20v59q0 5-5 5H47q-5 0-5-5V19q0-5 5-5z"/><path d="M82 14v20h20M54 43h35M54 53h28M54 63h33"/><path d="M54 76h23" stroke="#bb9238" stroke-width="6"/></g>
+</svg>
+<div><h2>Documents</h2><p>NDA and amendments</p></div>
+</li>
+<li>
+<svg class="flowSymbol" viewBox="0 0 120 120" aria-hidden="true">
+<path d="M23 34l36 26 29-37M59 60l36 20m-36-20L31 94M23 34l65-11M31 94l64-14" stroke-width="2.5"/>
+<g fill="#fffefa"><circle cx="23" cy="34" r="10"/><circle cx="88" cy="23" r="10"/><circle cx="95" cy="80" r="10"/><circle cx="31" cy="94" r="10"/></g>
+<circle cx="59" cy="60" r="15" fill="#97d0b2"/><circle cx="59" cy="60" r="4" fill="currentColor"/>
+</svg>
+<div><h2>SelfGraph</h2><p>Links clauses, dates and changes</p></div>
+</li>
+<li class="graphStore">
+<svg class="flowSymbol" viewBox="0 0 120 120" aria-hidden="true">
+<circle cx="60" cy="60" r="59" fill="#123f34" stroke="none"/>
+<g stroke="#e3f7e8"><ellipse cx="60" cy="37" rx="30" ry="11" fill="#387865"/><path d="M30 37v45a30 11 0 0 0 60 0V37M30 52a30 11 0 0 0 60 0M30 67a30 11 0 0 0 60 0"/></g>
+<path d="M79 53h1m-1 15h1m-1 15h1" stroke="#f3dc8e" stroke-width="4"/>
+</svg>
+<div><h2>HydraDB</h2><p>Traces the wording in force on that date</p></div>
+</li>
+<li>
+<svg class="flowSymbol" viewBox="0 0 120 120" aria-hidden="true">
+<rect x="20" y="12" width="66" height="91" rx="6" fill="#fffefa"/>
+<path d="M33 28h21M33 39h38M33 50h30M33 61h13M33 72h10M33 83h17"/>
+<circle cx="73" cy="65" r="24" fill="#d5ede1" stroke-width="3"/><path d="m91 83 16 16" stroke-width="8"/><path d="M59 60h27" stroke="#cead56" stroke-width="6"/><path d="M59 70h20"/>
+</svg>
+<div><h2>Qwen3</h2><p>Selects evidence from the linked passages</p></div>
+</li>
+<li>
+<svg class="flowSymbol" viewBox="0 0 120 120" aria-hidden="true">
+<path d="M20 23h80q7 0 7 7v48q0 7-7 7H55L30 102V85H20q-7 0-7-7V30q0-7 7-7z" fill="#fffefa"/>
+<path d="M31 42h41m-41 11h54M31 64h35"/><circle cx="93" cy="82" r="19" fill="#195340"/><path d="m84 82 6 6 12-13" stroke="white" stroke-width="3"/>
+</svg>
+<div><h2>Answer</h2><p>Exact wording and a path to its source</p></div>
+</li>
+</ol>
+</div>
+</section>
 <p id="feedback" role="status" aria-live="polite"></p>
 <section id="reviewView" class="frame" hidden>
-<div class="intro"><h1 id="matter"></h1><div class="changeFiles"><button class="btn alt" id="append" type="button">Add amendment</button>
+<div class="intro">
+<h1 id="matter"></h1>
+<div class="caseTools">
+<button id="dateButton" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4m8-4v4M3 11h18"/></svg><span id="asOf"></span></button>
+<button id="manage" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h5l2 3h7q2 0 2 2v8q0 2-2 2H5q-2 0-2-2zM3 10h18"/></svg>Documents</button>
+</div></div>
+<div id="warnings" role="status"></div>
+<dialog id="documents" aria-labelledby="documentTitle">
+<div class="drawerHead"><h2 id="documentTitle">Documents</h2><button id="closeDocuments" type="button" aria-label="Close documents">×</button></div>
+<div id="docList"></div>
+<div class="changeFiles"><button class="btn alt" id="append" type="button">Add amendment</button>
 <input hidden id="more" type="file" multiple accept=".txt,.docx,.pdf" aria-label="Add to this review">
-<button class="quiet" id="edit">Change files</button></div></div>
-<div class="reviewLayout">
-<aside>
-<form id="period">
+<button class="quiet" id="edit">Change files</button></div><form id="period">
 <label for="cutoff">Review as of</label>
 <div class="dates"><input type="date" required id="cutoff"><button class="btn" type="submit">Update</button></div>
 <details id="dateDetails"><summary>Effective dates</summary>
 <div id="dates"></div><button class="plain" type="submit">Update dates</button></details>
 </form>
 <div id="includeFiles"></div>
-<div id="warnings" role="status"></div>
-<h2>Changes</h2><div id="timeline"></div>
 <details id="obligations"><summary>Notices and disclosures</summary><div id="topics"></div></details>
 <details id="catalog"><summary>All passages</summary>
 <label for="filter">Search text or section</label><input type="search" id="filter" autocomplete="off">
 <div id="index"></div></details>
-</aside>
+<p id="drawerNote" role="status"></p>
+</dialog>
+<dialog id="sourceViewer" aria-labelledby="sourceHeading">
+<div class="drawerHead"><h2 id="sourceHeading"></h2><button id="closeSource" aria-label="Close source" type="button">×</button></div>
+<div id="sourceText"></div>
+</dialog>
 <article id="answers">
 <div id="impact" tabindex="-1" hidden></div>
 <form id="ask" autocomplete="off">
@@ -88,18 +150,22 @@
 <div id="options"></div></details>
 <p class="note">This request stays in this review. Adding amendments or changing dates rechecks its sources. No access is granted.</p>
 </div>
-<textarea id="question" required minlength="3" maxlength="600" rows="2" placeholder="Ask about a clause, deadline or exception" spellcheck="false"></textarea>
 <div class="askRow">
 <select id="mode" aria-label="Review mode">
-<option value="question">Find an answer</option>
-<option value="claim">Check a statement</option>
-<option value="request">Review a file request</option>
-</select>
-<button type="submit" class="btn">Check sources</button></div>
+<option value="question">Question</option>
+<option value="claim">Statement</option>
+<option value="request">File request</option>
+</select><textarea id="question" required minlength="3" maxlength="600" rows="1" placeholder="Ask a question about this agreement" spellcheck="false"></textarea>
+<button type="submit" class="btn">Ask</button></div>
 </form>
+<div id="workspaceBody">
+<div id="changeList"><h2>Changes</h2><div id="timeline"></div></div>
+<div id="workArea">
+<button id="backToChanges" type="button" hidden>← All changes</button>
 <div id="reading" tabindex="-1" aria-live="polite"></div>
-</article>
 </div>
+</div>
+</article>
 </section>
 </main>
 </body>

@@ -3,7 +3,6 @@ from hashlib import sha256
 from html import escape
 from pathlib import Path
 import json
-import re
 from tempfile import TemporaryDirectory
 
 from scripts.package import ROOT, verified_report
@@ -53,28 +52,6 @@ def table(arms):
       <caption>Measured results · 2,091 questions per method</caption>
       <thead><tr><th scope="col">Metric</th><th scope="col">Vector</th><th scope="col">Hybrid</th>
       <th scope="col">Graph</th></tr></thead><tbody>"""+"".join(rows)+"</tbody></table></div>"
-
-
-def upload_results():
-    """Render the separate human audit only when its published totals are available."""
-    source=ROOT/"docs/WEB-READER.md"
-    if not source.exists():
-        return ""
-    report=source.read_text(encoding="utf-8")
-    rows=[]
-    for heading,title in (("First try","First attempt"),("Replay after safeguards","Same questions after safeguards")):
-        text=report.partition("### "+heading+"\n")[2].partition("\n### ")[0]
-        total=re.search(r"^\| Total \|(?: \d+ \|){5}$",text,re.MULTILINE)
-        if not total:
-            return ""
-        counts=[int(x) for x in total.group().split("|")[2:-1]]
-        full,partial,wrong,declined,review=counts
-        rows.append(f"""<div><h3>{title}</h3><strong>{full} of {sum(counts)} complete</strong>
-          <p>{partial} partial · {wrong} wrong · {declined} declined · {review} for review</p></div>""")
-    return f"""<section class="uploadStudy"><h2>Free-form questions</h2>
-      <p>Reviewers scored answers across ten public NDA files and their amendments.
-      This small study is separate from ContractNLI. The replay uses the same documents and questions.</p>
-      <div class="attempts">{''.join(rows)}</div></section>"""
 
 
 def results(data):
@@ -162,7 +139,6 @@ def page(data,followup=False):
 <h1>ContractNLI</h1>
 <p>Accuracy on the official test split across 123 agreements, 17 statements each and 2,091 checks per method. Failed checks count as wrong.</p>
 {results(data)}
-{upload_results() if followup else ""}
 {context}
 <section class="panel padded"><h2>Retrieval methods</h2>
 <p><strong>Vector</strong> ranks BGE passage windows by cosine similarity.</p>

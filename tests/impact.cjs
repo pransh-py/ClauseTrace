@@ -17,9 +17,10 @@ const change=file('New scope.txt','Amendment effective June 1, 2025\nSection 1 i
     await p.locator('#base').setInputFiles(original);
     await p.locator('#start').click();
     await p.locator('#reviewView').waitFor();
+    await p.click('#dateButton');
     await p.locator('#cutoff').fill('2025-07-01');
     await p.locator('#period button').first().click();
-    await p.locator('#cutoff:enabled').waitFor();
+    await p.locator('#dateButton:enabled').filter({hasText:'1 Jul 2025'}).waitFor();
     await p.selectOption('#mode','request');
     for(const [who,what,why,words] of [['Outside auditors','Supplier reports','Audit','recipient may disclose'],['Tax team','Tax forecasts','Filing','may be shown']]){
       await p.fill('#who',who);await p.fill('#what',what);await p.fill('#why',why);
@@ -30,7 +31,10 @@ const change=file('New scope.txt','Amendment effective June 1, 2025\nSection 1 i
       await p.locator('#impact').getByText(what,{exact:true}).waitFor();
     }
     await p.locator('#more').setInputFiles(change);
+    await p.locator('#date1:enabled').waitFor({state:'attached'});
+    await p.click('#manage');
     await p.getByRole('button',{name:'Exclude New scope.txt'}).waitFor();
+    await p.keyboard.press('Escape');
     const changed=p.locator('#impact .requestItem[data-status=changed]');
     assert.equal(await changed.count(),1);
     assert.match(await changed.innerText(),/Supplier reports/);
@@ -41,12 +45,16 @@ const change=file('New scope.txt','Amendment effective June 1, 2025\nSection 1 i
       await p.setViewportSize({width,height:860});
       assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     }
+    await p.click('#manage');
     await p.getByRole('button',{name:'Preview original only'}).click();
     await p.getByText('0 of 2 to recheck').waitFor();
+    await p.click('#manage');
     await p.getByRole('button',{name:'Restore all amendments'}).click();
     await p.getByText('1 of 2 to recheck').waitFor();
+    await p.click('#manage');
     await p.getByRole('button',{name:'Exclude New scope.txt'}).click();
     await p.getByText('0 of 2 to recheck').waitFor();
+    await p.click('#manage');
     await p.getByRole('button',{name:'Restore New scope.txt'}).click();
     await p.getByText('1 of 2 to recheck').waitFor();
     await changed.getByRole('button',{name:'Remove request'}).click();
