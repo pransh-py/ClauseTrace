@@ -1,0 +1,343 @@
+{
+  "benchmark": false,
+  "closing": {
+    "lost": [],
+    "newly_ready": [
+      "A01",
+      "A02"
+    ],
+    "rows": [
+      {
+        "change": "newly_ready",
+        "date_on": "2014-07-03",
+        "group": "ready",
+        "id": "A01",
+        "label": "Ready for counsel",
+        "missing": [],
+        "previous_label": "Closing unverified",
+        "previous_route": "Representative",
+        "primary": [
+          "amendment-0",
+          "sale-0",
+          "filing-0",
+          "nda-2"
+        ],
+        "route": "Representative"
+      },
+      {
+        "change": "newly_ready",
+        "date_on": "2014-07-03",
+        "group": "ready",
+        "id": "A02",
+        "label": "Ready for counsel",
+        "missing": [],
+        "previous_label": "Closing unverified",
+        "previous_route": "Representative",
+        "primary": [
+          "amendment-0",
+          "sale-0",
+          "filing-0",
+          "nda-1"
+        ],
+        "route": "Representative"
+      },
+      {
+        "change": "evidence",
+        "date_on": "2014-07-03",
+        "group": "missing",
+        "id": "A03",
+        "label": "Needs purpose",
+        "missing": [
+          "purpose"
+        ],
+        "previous_label": "Closing + purpose",
+        "previous_route": "Representative",
+        "primary": [
+          "amendment-0",
+          "sale-0",
+          "filing-0",
+          "nda-2"
+        ],
+        "route": "Representative"
+      },
+      {
+        "change": "unchanged",
+        "date_on": "2014-07-02",
+        "group": "ready",
+        "id": "A04",
+        "label": "Ready for counsel",
+        "missing": [],
+        "previous_label": "Ready for counsel",
+        "previous_route": "Representative",
+        "primary": [
+          "amendment-0",
+          "nda-2"
+        ],
+        "route": "Representative"
+      },
+      {
+        "change": "historical",
+        "date_on": "2014-07-02",
+        "group": "history",
+        "id": "H05",
+        "label": "Check consent",
+        "missing": [
+          "late"
+        ],
+        "previous_label": "Review prior share",
+        "previous_route": "Representative",
+        "primary": [
+          "amendment-0",
+          "sale-0",
+          "filing-0",
+          "nda-2"
+        ],
+        "route": "Representative"
+      }
+    ],
+    "saved": {
+      "closing": false,
+      "consent": [],
+      "purpose": []
+    },
+    "trial": {
+      "closing": true,
+      "consent": [],
+      "purpose": []
+    }
+  },
+  "links": [
+    {
+      "bounds": [
+        0,
+        149
+      ],
+      "dst": "date:2014-07-03",
+      "ref": "filing-0",
+      "rel": "OCCURRED_ON",
+      "src": "fact:completion"
+    },
+    {
+      "bounds": [
+        0,
+        58
+      ],
+      "dst": "fact:completion",
+      "ref": "sale-0",
+      "rel": "DEFINED_BY",
+      "src": "gate:closing"
+    },
+    {
+      "bounds": [
+        0,
+        127
+      ],
+      "dst": "route:representative",
+      "ref": "amendment-0",
+      "rel": "CAN_USE",
+      "src": "role:lender"
+    },
+    {
+      "bounds": [
+        0,
+        127
+      ],
+      "dst": "route:representative",
+      "ref": "amendment-0",
+      "rel": "CAN_USE",
+      "src": "role:purchaser"
+    },
+    {
+      "bounds": [
+        0,
+        127
+      ],
+      "dst": "gate:closing",
+      "ref": "amendment-0",
+      "rel": "REQUIRES",
+      "src": "role:purchaser"
+    },
+    {
+      "bounds": [
+        0,
+        33
+      ],
+      "dst": "proof:writing",
+      "ref": "nda-0",
+      "rel": "REQUIRES",
+      "src": "route:consent"
+    },
+    {
+      "bounds": [
+        34,
+        93
+      ],
+      "dst": "proof:participating",
+      "ref": "nda-1",
+      "rel": "ALLOWS",
+      "src": "route:representative"
+    },
+    {
+      "bounds": [
+        94,
+        175
+      ],
+      "dst": "proof:purpose",
+      "ref": "nda-2",
+      "rel": "ALLOWS",
+      "src": "route:representative"
+    }
+  ],
+  "roles": [
+    "purchaser"
+  ],
+  "sources": [
+    {
+      "fragments": [
+        "without the prior written consent",
+        "Representatives who are actively and directly participating",
+        "otherwise need to know the Confidential Information for the purpose of evaluating"
+      ],
+      "key": "nda",
+      "section": "Ex. 10.4 · §§1(c), 2(a)",
+      "sha256": "152fac89c111fec7793270985cea3c587f25462f64360866403f6b5d1e58967f",
+      "url": "https://www.sec.gov/Archives/edgar/data/916457/000091645714000028/exhibit104-confidentiality.htm"
+    },
+    {
+      "fragments": [
+        "actual or potential lenders and, from and after the Closing Date (as defined in the Agreement), potential and actual purchasers"
+      ],
+      "key": "amendment",
+      "section": "Ex. 10.5 · §1",
+      "sha256": "fc1eaaf1f602049633695d784017d5750c5628f9cd309474c69f92b52aa20960",
+      "url": "https://www.sec.gov/Archives/edgar/data/916457/000091645714000028/exhibit105-amendmenttoconf.htm"
+    },
+    {
+      "fragments": [
+        "“Closing Date” means the date on which the Closing occurs."
+      ],
+      "key": "sale",
+      "section": "Ex. 10.1 · Definitions",
+      "sha256": "881b55c699c06f7ffd2d7e07464f117c67bbae657dbc051af9d0b26e2366972c",
+      "url": "https://www.sec.gov/Archives/edgar/data/916457/000091645714000028/exhibit101-purchaseandsale.htm"
+    },
+    {
+      "fragments": [
+        "On July 3, 2014, Calpine Corporation (“Calpine”) completed the sale of six of its power plants in the Southeast segment to NatGen Southeast Power LLC"
+      ],
+      "key": "filing",
+      "section": "Form 8-K · Item 2.01",
+      "sha256": "8634894f6b9263d2056b7d65490b475c18f123d51e1601fbadc29cd4e0214fe2",
+      "url": "https://www.sec.gov/Archives/edgar/data/916457/000091645714000028/cpn_8kxjulyx7x2014xclosing.htm"
+    }
+  ],
+  "withdrawal": {
+    "lost": [
+      "A02"
+    ],
+    "newly_ready": [],
+    "rows": [
+      {
+        "change": "basis",
+        "date_on": "2014-07-03",
+        "group": "ready",
+        "id": "A01",
+        "label": "Ready for counsel",
+        "missing": [
+          "closing"
+        ],
+        "previous_label": "Ready for counsel",
+        "previous_route": "Representative",
+        "primary": [
+          "nda-0"
+        ],
+        "route": "Prior written consent"
+      },
+      {
+        "change": "lost",
+        "date_on": "2014-07-03",
+        "group": "missing",
+        "id": "A02",
+        "label": "Closing unverified",
+        "missing": [
+          "closing"
+        ],
+        "previous_label": "Ready for counsel",
+        "previous_route": "Representative",
+        "primary": [
+          "amendment-0",
+          "sale-0",
+          "amendment-0",
+          "nda-1"
+        ],
+        "route": "Representative"
+      },
+      {
+        "change": "evidence",
+        "date_on": "2014-07-03",
+        "group": "missing",
+        "id": "A03",
+        "label": "Closing + purpose",
+        "missing": [
+          "closing",
+          "purpose"
+        ],
+        "previous_label": "Needs purpose",
+        "previous_route": "Representative",
+        "primary": [
+          "amendment-0",
+          "sale-0",
+          "amendment-0",
+          "nda-2"
+        ],
+        "route": "Representative"
+      },
+      {
+        "change": "unchanged",
+        "date_on": "2014-07-02",
+        "group": "ready",
+        "id": "A04",
+        "label": "Ready for counsel",
+        "missing": [],
+        "previous_label": "Ready for counsel",
+        "previous_route": "Representative",
+        "primary": [
+          "amendment-0",
+          "nda-2"
+        ],
+        "route": "Representative"
+      },
+      {
+        "change": "historical",
+        "date_on": "2014-07-02",
+        "group": "history",
+        "id": "H05",
+        "label": "Review prior share",
+        "missing": [
+          "closing"
+        ],
+        "previous_label": "Check consent",
+        "previous_route": "Representative",
+        "primary": [
+          "amendment-0",
+          "sale-0",
+          "amendment-0",
+          "nda-2"
+        ],
+        "route": "Representative"
+      }
+    ],
+    "saved": {
+      "closing": true,
+      "consent": [],
+      "purpose": []
+    },
+    "trial": {
+      "closing": false,
+      "consent": [
+        "A01"
+      ],
+      "purpose": []
+    }
+  }
+}

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<meta name="theme-color" content="#e8e8e3">
+<title>ClauseTrace</title>
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/funnel-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/funnel-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/identity.css">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/desk.js" defer></script>
+<link rel="stylesheet" href="/workspace/brief.css">
+<script src="/workspace/brief.js" defer></script>
+<script src="/workspace/review.js" defer></script>
+<script src="/workspace/counsel.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to review</a>
+<header>
+ <div class="frame top">
+  <a class="brand" href="/" aria-label="ClauseTrace home"><img width="32" height="32" src="/assets/mark.svg" alt="">ClauseTrace</a>
+  <nav aria-label="Main">
+   <a href="?view=desk"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#inbox"/></svg>Review</a><a href="?view=sources"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#files"/></svg>Sources</a><a href="?view=check"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#scan-text"/></svg>Claims</a><a href="?view=notice"><svg class="ic" aria-hidden="true"><use href="/assets/icons.svg#calendar-days"/></svg>Notices</a>
+  </nav>
+  <div class="session">
+   <button class="quiet" id="clock" data-act="session" aria-label="Session details"><span class="status-dot"></span> <span id="remaining">Connecting</span></button>
+   <button class="quiet exit" data-act="end" aria-label="End session"><svg class="ic"><use href="/assets/icons.svg#power"/></svg><span>End session</span></button>
+  </div>
+ </div>
+</header>
+<main class="frame" id="main" tabindex="-1"><div class="unavailable">Loading…</div></main>
+<dialog id="modal" aria-labelledby="dialog-title"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

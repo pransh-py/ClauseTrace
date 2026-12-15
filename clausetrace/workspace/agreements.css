@@ -1,0 +1,94 @@
+[hidden]{display:none!important}
+.top{flex-wrap:nowrap;min-height:68px;padding-block:0}
+.session{white-space:nowrap}
+#picker{max-width:740px;margin:clamp(40px,10vh,115px) auto 0;animation:arrive .32s ease both}
+@keyframes arrive{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+#picker h1{font-size:clamp(36px,5vw,64px);margin-bottom:32px}
+#files,.reviewLayout{border-radius:16px;background:var(--paper);border:1px solid var(--line)}
+#files{padding:4px clamp(18px,4vw,42px) 32px}
+.slot{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-block:30px;border-bottom:1px solid var(--line)}
+.slot strong{font:500 21px/1.25 var(--font-display);letter-spacing:-.025em}
+.slot p,#names{font-size:15px;color:var(--muted);margin-top:5px}
+.slot div,#names span,#matter,.ref,blockquote,.result,#warnings{overflow-wrap:anywhere;min-width:0}
+.slot .btn{flex-shrink:0;min-width:166px}
+.btn{transition:background-color .16s,transform .16s}
+.btn:active:enabled,.slot label:active{transform:translateY(1px)}
+#names{padding:0;list-style:none}
+#names li,.askRow,.dates{display:flex;gap:14px;align-items:center;justify-content:space-between}
+#files .note{margin:22px 0;max-width:65ch}
+#feedback:not(:empty){margin:18px auto;background:var(--pale);padding:16px 22px;border-radius:12px;max-width:740px}
+#feedback.error{color:var(--rose)}
+.intro{gap:18px;justify-content:space-between;flex-wrap:wrap}
+#matter{font-size:clamp(26px,3vw,40px)}
+.reviewLayout{display:grid;grid-template-columns:minmax(300px,32%) minmax(0,1fr);overflow:clip}
+.reviewLayout aside,#answers{padding:clamp(18px,2.4vw,36px);min-width:0}
+.reviewLayout aside{background:var(--pale);border-right:1px solid var(--line)}
+.reviewLayout label,summary{display:block;font-weight:500}
+.reviewLayout summary{display:list-item;min-height:44px;padding:11px 0}
+.reviewLayout input,.reviewLayout textarea,.reviewLayout select{font:inherit;font-size:16px;padding:10px 12px;background:var(--paper);border-radius:9px;border:1px solid #bfbeb3;min-height:44px;color:inherit;width:100%;min-width:0}
+.reviewLayout select{width:auto;max-width:100%}
+.reviewLayout textarea{resize:vertical;min-height:88px;margin:12px 0}
+.reviewLayout input{margin:8px 0}
+.reviewLayout .plain{min-height:44px;text-decoration:underline}
+.reviewLayout h2{margin-block:20px 12px}
+#period,#ask{padding-bottom:20px;border-bottom:1px solid var(--line)}
+#ask label{font-family:var(--font-display);font-size:24px;letter-spacing:-.025em}
+#dates label,#warnings p,.ref,#timeline button,#index button{overflow-wrap:anywhere}
+#dates label{margin-top:12px;font-size:15px}
+#dates p,.result p,.ref{font-size:14px;color:var(--muted);white-space:pre-wrap}
+#timeline button,#index button{border-bottom:1px solid var(--line);padding:14px 10px;min-height:50px;width:100%;display:grid;gap:4px;font-size:16px}
+#timeline button:hover,#index button:hover{background:#eae9df}
+#timeline button[aria-pressed=true]{background:var(--selected);box-shadow:inset 3px 0 #a39617}
+#timeline small{font:14px var(--font-text)}
+#timeline,#index{max-height:54svh;overflow:auto}
+#catalog{margin-top:12px}
+#warnings p{line-height:1.45;font-size:15px;border-left:3px solid #a98a27;padding-left:12px;margin-top:16px}
+#reading:focus-visible{outline:2px solid #756a06;outline-offset:4px}
+#reading h3{margin:20px 0 10px}
+.result,.source{padding-block:18px;border-bottom:1px solid var(--line)}
+.source blockquote{white-space:pre-wrap;font-size:17px;line-height:1.58;max-width:78ch;margin:8px 0}
+.source .ref{font-family:var(--font-mono);font-size:13px}
+#reading button{margin-right:14px;overflow-wrap:anywhere}
+#reading button:hover{text-decoration:underline}
+#reading details{margin:12px 0}
+@media(max-width:950px){
+ .reviewLayout{grid-template-columns:1fr}
+ .reviewLayout aside{border:0;border-bottom:1px solid var(--line)}
+ #timeline{max-height:38svh}
+}
+@media(max-width:560px){
+ #picker{margin-top:34px}
+ .slot{align-items:stretch;flex-direction:column;padding-block:22px;gap:14px}
+ #files .btn,.askRow>*{width:100%!important}
+ .session{gap:8px}
+ .askRow{flex-direction:column}
+ .top{gap:6px}
+ #remaining{font-size:12px}
+ #answers,.reviewLayout aside{padding:16px}
+ .dates{gap:8px}
+ .dates .btn{padding-inline:13px}
+}
+@media(prefers-reduced-motion:reduce){#picker{animation:none}.btn{transition:none}}
+#files,#period,#ask{display:block}
+#files .slot+.slot{padding-top:26px}
+#names:empty{display:none}
+#files .btn[type=submit],#start{width:100%}
+#reading blockquote{margin-inline:0}
+.reviewLayout .ref{line-height:1.5}
+#reading details>summary:focus-visible{outline-offset:1px}
+@media(max-width:360px){.top .brand{font-size:19px}.session{gap:6px}.top .brand img{width:24px;height:24px}}
+
+#topics{display:grid;justify-items:start}#recipientFields input{margin-bottom:14px}#answers form select{font-size:15px}
+
+#warnings button{margin-right:12px}
+#reading{scroll-margin-top:18px}
+.directAnswer,.boundText{padding-block:18px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.directAnswer{padding-top:0}
+.directText{font-size:18px;line-height:1.52;max-width:72ch;white-space:pre-wrap;margin-top:10px}
+.shortAnswer{font:500 clamp(25px,3vw,35px)/1.18 var(--font-display);letter-spacing:-.035em}
+.boundText blockquote{font-size:17px;line-height:1.6;white-space:pre-wrap;max-width:78ch}
+.boundText mark{background:var(--selected);color:inherit}
+.boundLinks summary{font:14px/1.5 var(--font-mono);padding-block:10px;overflow-wrap:anywhere}
+#reading .boundLinks details{margin:0}
+.boundLinks blockquote{margin-block:8px}
+.answerCaution{border-left:3px solid #a98a27;padding-left:12px;margin-top:14px;line-height:1.5}

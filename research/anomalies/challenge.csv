@@ -1,0 +1,35 @@
+split,check,topic,evidence_cases,never_full,always_zero
+dev,nda-13,Permissible acquirement of similar information,47,11,2
+dev,nda-19,Survival of obligations,43,11,6
+dev,nda-7,Sharing with third-parties,53,10,1
+dev,nda-12,Permissible development of similar information,40,9,0
+dev,nda-15,No licensing,39,9,2
+dev,nda-10,Confidentiality of Agreement,29,7,1
+dev,nda-2,None-inclusion of non-technical information,50,7,4
+dev,nda-4,Limited use,53,7,2
+dev,nda-18,No solicitation,11,6,1
+dev,nda-3,Inclusion of verbally conveyed information,45,6,2
+dev,nda-1,Explicit identification,29,5,2
+dev,nda-5,Sharing with employees,56,5,0
+dev,nda-17,Permissible copy,17,4,2
+dev,nda-16,Return of confidential information,24,2,0
+dev,nda-20,Permissible post-agreement possession,25,2,0
+dev,nda-8,Notice on compelled disclosure,45,2,1
+dev,nda-11,No reverse engineering,8,0,0
+train,nda-15,No licensing,327,71,25
+train,nda-7,Sharing with third-parties,370,49,6
+train,nda-13,Permissible acquirement of similar information,311,47,6
+train,nda-5,Sharing with employees,358,44,3
+train,nda-10,Confidentiality of Agreement,161,42,23
+train,nda-18,No solicitation,93,36,13
+train,nda-2,None-inclusion of non-technical information,332,35,9
+train,nda-4,Limited use,371,35,3
+train,nda-12,Permissible development of similar information,263,33,3
+train,nda-19,Survival of obligations,311,30,6
+train,nda-1,Explicit identification,203,27,8
+train,nda-17,Permissible copy,167,24,13
+train,nda-3,Inclusion of verbally conveyed information,274,18,5
+train,nda-8,Notice on compelled disclosure,276,12,0
+train,nda-20,Permissible post-agreement possession,312,10,5
+train,nda-16,Return of confidential information,182,6,1
+train,nda-11,No reverse engineering,60,4,1

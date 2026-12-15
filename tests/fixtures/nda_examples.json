@@ -1,0 +1,547 @@
+{
+  "schema_version": 1,
+  "provenance": "Public primary-source text. Independent preparation for the first four pairs. The final pair was chosen by the developer after a complete implementation run, with expectations recorded before first upload. All are now regression inputs outside the sealed ContractNLI benchmark.",
+  "verified_utc": "2026-12-14T19:17:38.269551+00:00",
+  "extraction": "Full line-numbered public web-reader exports, with completeness validation; reader metadata and EDGAR filename wrapper removed. All clauses, headings, signatures, page footers and source oddities retained. Table separators and whitespace reflect the reader; no clauses tailored. Raw HTML fetch returned HTTP 403 after one successful read whose bytes were not retained. No bypass attempted. sha256 fields identify rendered export/text bytes, not original SEC HTML bytes.",
+  "fetch_policy": "Use scripts/nda_examples.py with --web-export for exact reader replay; network mode requires a real SEC User-Agent contact, performs <=5 requests/sec, aborts on HTTP rejection and may differ in whitespace/hash. Content remains ignored in .local/nda-examples.",
+  "examples": [
+    {
+      "id": "logicbio-alexion",
+      "parties": [
+        "LogicBio Therapeutics, Inc.",
+        "Alexion Pharmaceuticals, Inc."
+      ],
+      "split_heading": "FIRST AMENDMENT TO CONFIDENTIALITY AGREEMENT",
+      "documents": [
+        {
+          "file": "01-original.txt",
+          "kind": "original",
+          "url": "https://www.sec.gov/Archives/edgar/data/899866/000110465922109684/tm2228330d3_ex99-d4.htm",
+          "effective_date": "2021-10-20",
+          "date_evidence": "Opening effective-date provision; original signature block is undated.",
+          "anchors": [
+            "effective as of October 20, 2021",
+            "five (5) years after the Effective Date",
+            "6.10."
+          ],
+          "text_sha256": "b64ff016e905af88378dd4bed15334ed67f91cc7d03df91f783c9420e2daa185",
+          "text_bytes": 20728
+        },
+        {
+          "file": "02-amendment.txt",
+          "kind": "amendment",
+          "url": "https://www.sec.gov/Archives/edgar/data/899866/000110465922109684/tm2228330d3_ex99-d4.htm",
+          "effective_date": "2022-07-22",
+          "amends": "01-original.txt",
+          "date_evidence": "Opening Amendment Effective Date and recital expressly naming October 20, 2021 original.",
+          "anchors": [
+            "effective as of July 22, 2022",
+            "end on July 22, 2024",
+            "three (3) years after the Effective Date",
+            "Non-Solicitation."
+          ],
+          "text_sha256": "66344be17223e042748526bea2ce56d04336a941aa8ed642e94582f325e40758",
+          "text_bytes": 13335
+        }
+      ],
+      "expected_source_links": [
+        {
+          "from": "02-amendment.txt",
+          "to": "01-original.txt",
+          "basis": "Recital expressly identifies same parties and October 20, 2021 Confidentiality Agreement."
+        },
+        {
+          "from_clause": "Amendment paragraph 1",
+          "to_clause": "Original Article 4, including 4.1 and 4.2",
+          "effect": "replace"
+        },
+        {
+          "from_clause": "Amendment paragraph 3",
+          "to_clause": "Original 6.4",
+          "effect": "replace"
+        },
+        {
+          "from_clause": "Amendment paragraph 4",
+          "to_clause": "New section 7",
+          "effect": "add"
+        },
+        {
+          "from_clause": "Amendment paragraph 5",
+          "to_clause": "New section 8",
+          "effect": "add"
+        }
+      ],
+      "changed_terms": [
+        {
+          "term": "Agreement term",
+          "before": "One year after original Effective Date, unless earlier terminated by written notice.",
+          "after": "Ends 2024-07-22; replacement 4.1 has no original early-termination sentence.",
+          "evidence": {
+            "original": "4.1",
+            "amendment": "paragraph 1 / 4.1"
+          }
+        },
+        {
+          "term": "Ordinary confidentiality survival",
+          "before": "Five years after original 2021-10-20 Effective Date.",
+          "after": "Three years after original Effective Date, not three years after amendment; hence 2024-10-20. Written-at-first-disclosure trade-secret exception remains.",
+          "evidence": {
+            "original": "4.2",
+            "amendment": "paragraph 1 / 4.2"
+          }
+        },
+        {
+          "term": "Forum and jury",
+          "before": "Consent to Delaware state and federal courts.",
+          "after": "Exclusive Chancery jurisdiction with federal-exclusive-jurisdiction fallback; venue objections and jury trial expressly waived.",
+          "evidence": {
+            "original": "6.4",
+            "amendment": "paragraph 3 / 6.4"
+          }
+        },
+        {
+          "term": "Standstill",
+          "before": "No section 7 in original.",
+          "after": "Adds Alexion restriction for 12 months from 2022-07-22, with confidential-proposal allowance and specified 50-percent transaction/tender-offer release events.",
+          "evidence": {
+            "amendment": "paragraph 4 / new 7"
+          }
+        },
+        {
+          "term": "Employee solicitation/hiring",
+          "before": "No section 8 in original.",
+          "after": "Adds 12 months from 2022-07-22 with general-recruiting and specified former-employee exceptions.",
+          "evidence": {
+            "amendment": "paragraph 5 / new 8"
+          }
+        }
+      ],
+      "unchanged_controls": [
+        "Original 3.6 return/destruction, record copy and automatic backup exceptions.",
+        "Original 2.3 Purpose-limited use/reverse engineering restriction.",
+        "Original 1.4 Purpose definition is not replaced by this amendment."
+      ],
+      "caveats": [
+        "One SEC exhibit contains both complete instruments; split only at actual amendment heading, retaining EXECUTION VERSION.",
+        "Original Effective Date remains 2021-10-20: Amendment Effective Date is a separate defined term.",
+        "Source numbering jumps from amendment paragraph 1 to paragraph 3; no paragraph 2 appears in the filed text. Preserve this anomaly rather than inventing a missing clause.",
+        "Added section 8 says 'you' although parties are defined as Company and Alexion. Preserve source wording.",
+        "No finding about later amendments, transaction completion or enforceability."
+      ],
+      "source_mismatches": [
+        "No party/date mismatch between original and amendment found.",
+        "Missing amendment paragraph 2 and duplicated opening '4. Term and Termination' quotation are source formatting/numbering oddities."
+      ],
+      "reader_export_sha256": "b5f42facc70a18f885dfcef2a5dbcb3a44a3d1ffa5d82394cd06d072d2250b34"
+    },
+    {
+      "id": "dice-lilly",
+      "parties": [
+        "Eli Lilly And Company",
+        "DiCE Therapeutics, Inc."
+      ],
+      "documents": [
+        {
+          "file": "01-original.txt",
+          "kind": "original",
+          "url": "https://www.sec.gov/Archives/edgar/data/59478/000119312523180387/d459740dex99d4.htm",
+          "effective_date": "2022-04-21",
+          "date_evidence": "Opening uses last signature date; both signature dates are Apr 21, 2022.",
+          "anchors": [
+            "Contract No.: ICMConfidentialityAgreement_6334",
+            "Date: Apr 21, 2022",
+            "Article X. Miscellaneous",
+            "12 months after the Effective Date"
+          ],
+          "text_sha256": "6ed41a9d876e9dc5d900f4b0e2fae14c28a15896e7cd9cef19f4f41c3204d51e",
+          "text_bytes": 17999
+        },
+        {
+          "file": "02-amendment.txt",
+          "kind": "amendment",
+          "url": "https://www.sec.gov/Archives/edgar/data/59478/000119312523180387/d459740dex99d5.htm",
+          "effective_date": "2023-04-20",
+          "amends": "01-original.txt",
+          "date_evidence": "Effective on last signature date; both signature dates are Apr 20, 2023. Extended term and new standstill start 2023-04-21.",
+          "anchors": [
+            "effective April 21, 2022",
+            "ending October 21, 2023",
+            "6-month period commencing on April 21, 2023",
+            "Date: Apr 20, 2023"
+          ],
+          "text_sha256": "29e66103bc1aa7bfdc2996fcd69d9e7bf192c599c975198e74ea036ed01bd643",
+          "text_bytes": 1613
+        }
+      ],
+      "expected_source_links": [
+        {
+          "from": "02-amendment.txt",
+          "to": "01-original.txt",
+          "basis": "Opening names both parties and April 21, 2022 Confidentiality Agreement."
+        },
+        {
+          "from_clause": "Amendment operative paragraph (a)",
+          "to_clause": "Original Article VI term",
+          "effect": "extend"
+        },
+        {
+          "from_clause": "Amendment operative paragraph (b)",
+          "to_clause": "Original Article IX(a) Standstill Period definition",
+          "effect": "replace"
+        }
+      ],
+      "changed_terms": [
+        {
+          "term": "Agreement term",
+          "before": "12 months from 2022-04-21 Effective Date (2023-04-21 absent early termination).",
+          "after": "Extended period begins 2023-04-21 and ends 2023-10-21.",
+          "evidence": {
+            "original": "Article VI",
+            "amendment": "operative paragraph (a)"
+          }
+        },
+        {
+          "term": "Standstill period",
+          "before": "12-month period commencing on original 2022-04-21 Effective Date.",
+          "after": "6-month period commencing on 2023-04-21; extends the calendar restriction through 2023-10-21, subject to existing exceptions.",
+          "evidence": {
+            "original": "Article IX(a)",
+            "amendment": "operative paragraph (b)"
+          }
+        },
+        {
+          "term": "Ordinary confidentiality expiry consequence",
+          "before": "Earlier of five years after term expires or information no longer qualifying; 2028-04-21 using scheduled original expiry.",
+          "after": "Same rule remains; scheduled extended expiry shifts five-year date to 2028-10-21, subject to early termination and information ceasing to qualify.",
+          "evidence": {
+            "original": "Article VI",
+            "amendment": "all-other-terms preservation paragraph"
+          }
+        }
+      ],
+      "unchanged_controls": [
+        "Article V destruction within 30 days after written request, legal/compliance one-copy and routine-backup exceptions.",
+        "Article X(a) unaided-memory residual knowledge allowance remains; amendment does not restrict it.",
+        "Article I(b) non-tangible disclosure must be summarized in writing, marked Confidential and delivered within 30 days.",
+        "Article IX(b)-(c) standstill release events and private-communication/ordinary-course/passive-investment exceptions remain."
+      ],
+      "caveats": [
+        "Amendment Effective Date is 2023-04-20; extension start and refreshed standstill start are 2023-04-21. Do not conflate these.",
+        "The standstill numeric duration changes 12 months to 6 months, but its start date also changes, so the calendar restriction is extended rather than shortened.",
+        "DiCE/DICE capitalization varies in the filed instruments; corporate party identity is otherwise consistent.",
+        "Original Article IX(c) contains awkward source grammar; preserve rather than repair.",
+        "Five-year confidentiality is measured after term expiry and can end sooner if information stops qualifying. Do not report an unconditional 2028-10-21 expiry.",
+        "No finding about later amendments, transaction completion or enforceability."
+      ],
+      "source_mismatches": [
+        "No party/date mismatch between original and amendment found. Original defined Effective Date and amendment's referenced date agree with both original signature dates."
+      ],
+      "reader_export_sha256": "51a50d12ef3fb10bf8f2b7b3ef3c3a5af580e5d8d06f31a3782e762c94a481cd"
+    },
+    {
+      "schema_version": 1,
+      "preparation": "Independent public-document ground truth, frozen without reading, modifying or running ClauseTrace ingestion, engine or tests. This third pair is deliberately withheld from orchestrator until acceptance.",
+      "parties": [
+        "H&E Equipment Services, Inc.",
+        "United Rentals, Inc."
+      ],
+      "source_kind": "Primary public SEC-filed original and first amendment, full bodies read including signatures.",
+      "extraction": "Complete supported public web-reader exports; only metadata and line-zero EDGAR filename wrapper removed for .txt inputs. All clauses, signatures, existing public redactions, footers and source anomalies retained. Reader whitespace and table separators preserved. No text tailored.",
+      "hashes_identify": "Rendered-reader export and UTF-8 text bytes, not SEC raw HTML.",
+      "documents": [
+        {
+          "file": "01-original.txt",
+          "kind": "original",
+          "url": "https://www.sec.gov/Archives/edgar/data/1339605/000110465925006713/tm253288d2_ex99-d2.htm",
+          "effective_date": "2024-11-14",
+          "date_evidence": "Opening effective-date clause; signature block executes as of defined Effective Date.",
+          "reader_lines": 244,
+          "text_sha256": "5fc3f6bd56b9110f8c7b0fbf3bf01f2837f46b30ce2ac63a19f44dea6cafef3a",
+          "text_bytes": 30765
+        },
+        {
+          "file": "02-amendment.txt",
+          "kind": "amendment",
+          "url": "https://www.sec.gov/Archives/edgar/data/1339605/000110465925006713/tm253288d2_ex99-d3.htm",
+          "effective_date": "2025-01-13",
+          "date_evidence": "Opening as-of date and signature paragraph referring to date first written above.",
+          "amends": "01-original.txt",
+          "reader_lines": 81,
+          "text_sha256": "987b3b854b80335dd86c0a61f7a376795f80b830f1d244542bd44d0481f7ef51",
+          "text_bytes": 4888
+        }
+      ],
+      "expected_source_links": [
+        {
+          "from": "02-amendment.txt",
+          "to": "01-original.txt",
+          "basis": "Same corporate parties and explicit November 14, 2024 Confidentiality Agreement reference."
+        },
+        {
+          "from_clause": "Amendment 1",
+          "to_clause": "Original 8 [Reserved]",
+          "operation": "replace",
+          "result": "Section 8 becomes No Solicitation; this is an operative replacement of a reserved placeholder, not deletion of a preexisting hiring restriction."
+        },
+        {
+          "from_clause": "Amendment 3",
+          "to_clause": "Original 9,10,12,14,15,16,17,18,19,20,21,22",
+          "operation": "incorporate_by_reference",
+          "result": "Specified original boilerplate is incorporated mutatis mutandis; incorporation alone does not replace or amend the text of those sections."
+        }
+      ],
+      "changed_terms": [
+        {
+          "term": "Employee solicitation/hiring",
+          "before": "Original section 8 is reserved; no operative employee non-solicitation covenant there.",
+          "after": "Mutual covenant binding each Soliciting Party and its subsidiaries: no direct/indirect solicitation, hiring or employment agreement without other party's prior written consent for qualifying officers, management employees, sales personnel or branch managers of other party/subsidiaries.",
+          "scope": "Employee must have been contacted, become known, or been the subject of learned information in connection with transaction consideration; a general employee list is excluded from that knowledge trigger.",
+          "duration_quote": "For a period of two years from the date of this Agreement",
+          "duration_caveat": "Replacement text uses 'this Agreement' without an explicit newly restated calendar commencement date. Original agreement has 2024-11-14 date; amendment is 2025-01-13. Preserve and disclose the cross-document reference rather than claiming an unqualified 2027-01-13 expiry.",
+          "exceptions": [
+            "Untargeted general solicitations including recruiting agencies, plus resulting hires/employment agreements where response occurs without direct or indirect contact/inducement by Soliciting Party or subsidiaries.",
+            "Employees terminated by other party or its subsidiaries or affiliates.",
+            "People not employed by other party/subsidiaries/affiliates during the twelve months before hiring action."
+          ]
+        }
+      ],
+      "unchanged_controls": [
+        {
+          "clause": "Original 9",
+          "expectation": "Two-year overall term from original 2024-11-14 Effective Date, hence scheduled termination 2026-11-14. Amendment does not expressly extend this term; prior-breach liability survives."
+        },
+        {
+          "clause": "Original 13",
+          "expectation": "One-year standstill from original agreement date remains, subject to original written consent, confidential-communication and third-party-transaction/offer release provisions. Amendment does not refresh the standstill clock."
+        },
+        {
+          "clause": "Original 7",
+          "expectation": "Return or destroy within ten days after written request; separately destroy Notes and certify destruction. Existing legal retention, routine backup and compliance retention exceptions remain, with continued protection of retained information until return/destruction."
+        },
+        {
+          "clause": "Original 1(a)",
+          "expectation": "Representatives exclude co-bidders and equity/debt financing sources without prior written consent; amendment does not broaden financing disclosure."
+        },
+        {
+          "clause": "Original 5(b)",
+          "expectation": "Transaction Information is not subject to section 2 confidentiality exclusions."
+        },
+        {
+          "clause": "Amendment 2",
+          "expectation": "Express preservation of all other agreement provisions; amendment is limited precisely as drafted."
+        }
+      ],
+      "source_mismatches": [
+        {
+          "location": "Amendment second recital",
+          "actual": "Recites original Section 17 as permitting written amendment.",
+          "comparison": "Original section 17 is Notices; the signed-writing amendment rule is in section 18 Entire Agreement.",
+          "handling": "Record genuine source cross-reference error. Do not silently correct document text, treat section 17 as rewritten, or infer a second substantive amendment."
+        },
+        {
+          "location": "Replacement 8 duration",
+          "actual": "Uses date of this Agreement rather than a specific date.",
+          "handling": "Flag interpretive reference caveat separately from the explicit amendment as-of date."
+        }
+      ],
+      "blind_acceptance_expectations": [
+        "Identify the amendment as linked to the original with correct parties and distinct original/amendment dates.",
+        "Trace the operative change to section 8 despite its original reserved status.",
+        "Describe addition of a mutual, scoped hiring/non-solicitation covenant including material exceptions.",
+        "Keep ordinary confidentiality term, standstill, return/destruction and disclosure permissions unchanged.",
+        "Treat listed incorporated sections as cross-references, not a list of silently replaced clauses.",
+        "Report the filed recital cross-reference discrepancy and avoid fabricating a corrected source."
+      ],
+      "caveats": [
+        "Only these two complete filed instruments are included; the separate December 20, 2024 clean-team agreement referenced in the wider transaction record is outside this acceptance pair.",
+        "No legal conclusion concerning enforceability, subsequent documents or consummation.",
+        "Signature contact emails are already redacted [***] in the public filing; existing redactions remain.",
+        "No engine result, app screenshot, benchmark score or acceptance verdict was produced during preparation."
+      ],
+      "prepared_utc": "2026-12-14T19:19:47.031576+00:00",
+      "reader_export_sha256": "d7ad3ad0fe9c610cdce8a0fc8c027e6ba05ead6345e2585c74a852826d62b2c8",
+      "id": "equipment-rentals"
+    },
+    {
+      "schema_version": 1,
+      "preparation": "Independently read and recorded all expectations BEFORE first and only HTTP-engine replay. No engine or implementation inspected; source text unchanged apart from dropping web metadata and line-zero EDGAR wrapper.",
+      "parties": [
+        "Vocus, Inc.",
+        "GTCR LLC"
+      ],
+      "extraction": "Complete public primary SEC exhibit text through signatures. Reader whitespace, page furniture, image placeholders and source oddities retained. Source text was not adapted for the engine.",
+      "documents": [
+        {
+          "file": "01-original.txt",
+          "url": "https://www.sec.gov/Archives/edgar/data/1603878/000119312514149149/d701401dex99d6.htm",
+          "kind": "original",
+          "effective_date": "2013-12-20",
+          "anchors": [
+            "December 20, 2013",
+            "Re: Non-Disclosure Agreement",
+            "15. Other Terms.",
+            "second anniversary of the date hereof"
+          ],
+          "reader_line_count": 184,
+          "text_sha256": "74b57bc89274acbb3feda1f09d43d9c7a656ab2ae3d12bb30e5afb4fcbcc9d39",
+          "text_bytes": 30626
+        },
+        {
+          "file": "02-amendment.txt",
+          "url": "https://www.sec.gov/Archives/edgar/data/1603878/000119312514149149/d701401dex99d7.htm",
+          "kind": "amendment",
+          "effective_date": "2014-04-06",
+          "amends": "01-original.txt",
+          "anchors": [
+            "dated December 20, 2013",
+            "final sentence of Section 3",
+            "first sentence of Section 5",
+            "10. [Reserved.]"
+          ],
+          "reader_line_count": 87,
+          "text_sha256": "d965185d74e63f2d35d4913f9790d5bcdd8051357dd25385454bf2547ed8f6f1",
+          "text_bytes": 8328
+        }
+      ],
+      "expected_source_links": [
+        {
+          "from": "02-amendment.txt",
+          "to": "01-original.txt",
+          "basis": "Explicit December 20, 2013 NDA, same corporate parties, amendment accepted April 6 2014."
+        },
+        {
+          "from_clause": "Amendment first operative paragraph",
+          "to_clause": "Original section 3 final sentence",
+          "operation": "replace_part"
+        },
+        {
+          "from_clause": "Amendment second operative paragraph",
+          "to_clause": "Original section 5 first sentence",
+          "operation": "replace_part"
+        },
+        {
+          "from_clause": "Amendment third operative paragraph",
+          "to_clause": "Original section 10 entire section",
+          "operation": "replace_with_reserved"
+        },
+        {
+          "from_clause": "Amendment fourth operative paragraph",
+          "to_clause": "New Annex I",
+          "operation": "add_attachment"
+        }
+      ],
+      "expected_changes": [
+        {
+          "id": "financing-and-participant-disclosure",
+          "target": "3 final sentence",
+          "before": "Without Vocus prior written consent, no equity/co-investor discussions or arrangements and no debt-financing exclusivity.",
+          "after": "Debt-financing exclusivity restriction gains Jefferies Finance LLC exception. Before Merger Agreement Termination Date, disclosure/discussion permissions for Annex I initial permitted parties and consented additional parties, with consent not unreasonably withheld/delayed for first three additional parties. Requires acceptable confidentiality undertakings, Vocus third-party beneficiary, withholding Evaluation Material until Marketing Period, and copy of confidentiality agreements/amendments within 24 hours.",
+          "caveat": "Annex I and Merger Agreement are not supplied; identities and actual Marketing Period/Termination Date cannot be inferred."
+        },
+        {
+          "id": "return-trigger",
+          "target": "5 first sentence",
+          "before": "Company may request return/destruction at any time; ten days after receipt.",
+          "after": "Company request right in replacement sentence now starts after the defined Merger Agreement Termination Date; ten-day deadline, electronic archival and counsel retention exceptions retained.",
+          "quote": "At any time after the Termination Date",
+          "caveat": "This does not mean ten days after amendment, automatic deletion at merger termination, or exemption from the unchanged remainder of section 5."
+        },
+        {
+          "id": "designated-contacts",
+          "target": "10 entire section",
+          "before": "Designated due-diligence contacts and exclusive communications channel, including named Company contact.",
+          "after": "Section becomes reserved; original operative designated-contact restrictions no longer apply.",
+          "quote": "10. [Reserved.]"
+        },
+        {
+          "id": "annex-I",
+          "target": "New Annex I",
+          "before": "No such Annex I in supplied original.",
+          "after": "Amendment says to attach Annex I, but public exhibit body ends after amendment signature pages without that attachment.",
+          "caveat": "Recognize referenced attachment addition while flagging missing attachment; do not invent initial permitted-party names."
+        }
+      ],
+      "unchanged_controls": [
+        {
+          "clause": "2 and section 3 earlier sentence",
+          "expectation": "Purpose-limited confidentiality and transaction-information nondisclosure continue except the new specific permitted disclosures."
+        },
+        {
+          "clause": "5 remaining text",
+          "expectation": "Authorized representative destruction certification and continuing confidentiality after return/destruction remain."
+        },
+        {
+          "clause": "8",
+          "expectation": "18-month original standstill remains subject to original release events; amendment does not reset its clock."
+        },
+        {
+          "clause": "11",
+          "expectation": "One-year employee nonsolicit with general advertising and terminated-employee exceptions remains unchanged."
+        },
+        {
+          "clause": "15(f)",
+          "expectation": "General term still ends second anniversary of original date, 2015-12-20, with trade-secret confidentiality continuing while material qualifies."
+        }
+      ],
+      "source_caveats": [
+        "Amendment claims original is attached as Exhibit A and adds Annex I; neither attachment body appears in the complete public HTML exhibit. Original independently retrieved from separate exhibit d6. Original also references Schedule A, absent from its public exhibit body.",
+        "Page furniture splits original sections 3 and 5 across pages; all text is retained.",
+        "Letter-style original party recipient 'you' is GTCR LLC, identifiable from address/signature; do not create an unknown-person party.",
+        "Original public contact email/phone are already published commercial contact details; no private data was introduced.",
+        "Amendment has no numbered outer operative paragraphs, but explicitly targets original sections 3, 5, 10 and Annex I.",
+        "No legal conclusion on later documents, enforceability or consummation."
+      ],
+      "recorded_before_replay_utc": "2026-12-14T19:29:55.677943+00:00",
+      "reader_export_sha256": "0224d93ecf58d4f561f3d95ee45b07d150dd9b334a8f1322a095dc8698a9fa45",
+      "id": "letter-agreement"
+    },
+    {
+      "id": "dated-letter",
+      "parties": [
+        "Apellis Pharmaceuticals, Inc.",
+        "Biogen Inc."
+      ],
+      "preparation": "See docs/VERIFICATION.md for the initial result before date, boundary and substitution fixes.",
+      "reader_export_sha256": "4a74f191bc4e42783c81dc34ce8d605794b27e4e4e03eec512331a5ecb28e39b",
+      "documents": [
+        {
+          "file": "01-original.txt",
+          "url": "https://www.sec.gov/Archives/edgar/data/1492422/000119312526153814/d119834dex99d4.htm",
+          "kind": "original",
+          "effective_date": "2024-11-01",
+          "anchors": [
+            "November 1, 2024",
+            "Accepted and agreed as of the date first written above",
+            "Exhibit A"
+          ],
+          "reader_line_count": 230,
+          "text_sha256": "f310f67a70176760fb8194a2881f7ef2a70f650f71e58331c92b01efff7b7a2c",
+          "text_bytes": 35635
+        },
+        {
+          "file": "02-amendment.txt",
+          "url": "https://www.sec.gov/Archives/edgar/data/1492422/000119312526153814/d119834dex99d5.htm",
+          "kind": "amendment",
+          "effective_date": "2025-10-24",
+          "anchors": [
+            "October 24, 2025",
+            "Section 13",
+            "Section 23"
+          ],
+          "reader_line_count": 43,
+          "text_sha256": "d1e475c7f622ec0b8e48ed20928f22f8bfc8e5f39df2ebe42d39f0f448a2a51b",
+          "text_bytes": 3196,
+          "amends": "01-original.txt"
+        }
+      ],
+      "expected_changes": [
+        "Modify 12 and 13 to measure a year from the amendment, subject to the original exceptions.",
+        "Modify 23 to measure three years from the amendment. Preserve the exception."
+      ],
+      "unchanged_controls": [
+        "Exhibit A is separate from 23",
+        "14 remains active"
+      ]
+    }
+  ]
+}

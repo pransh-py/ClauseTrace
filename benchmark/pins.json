@@ -1,0 +1,14 @@
+{
+  "dataset": "ContractNLI",
+  "revision": "c008640dcd0f63434e59d379dde5b3a4d513dea7",
+  "base_url": "https://huggingface.co/datasets/domallen/ContractNLI/resolve/c008640dcd0f63434e59d379dde5b3a4d513dea7/",
+  "metadata_url": "https://huggingface.co/api/datasets/domallen/ContractNLI/tree/c008640dcd0f63434e59d379dde5b3a4d513dea7?recursive=false",
+  "metadata_checked_utc": "2026-12-13",
+  "splits": {
+    "train": {"file": "train.json", "documents": 423, "bytes": 7608211, "git_blob_sha1": "0d16f605d3e05ab983d1c983f42f9a791762652b", "sha256": "dbceb356cd6203b35b27be94a5fa85e499a81c34c42c89ad53060b39f0257ba5"},
+    "dev": {"file": "dev.json", "documents": 61, "bytes": 1183107, "git_blob_sha1": "226dbfc9235dec876d9f1149d41e71ace215ef85", "sha256": "310af7d661d2ab50ee3700169cef524c75f39fb296bbf5a515c229eb0f42e68e"},
+    "test": {"file": "test.json", "documents": 123, "bytes": 2260203, "git_blob_sha1": "349edb28f2c8729a7654f49551ee1ddabd0d29fd", "sha256": null}
+  },
+  "hypotheses": 17,
+  "test_hash_note": "Git blob SHA-1 and byte size were read from pinned public tree metadata only. No test contents were accessed to create this lock. An authorized test run verifies this Git object hash and records SHA-256 of its fetched bytes."
+}

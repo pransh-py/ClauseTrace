@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ClauseTrace · Record your walkthrough</title>
+<style>
+/*__TYPE__*/
+*{box-sizing:border-box}body{margin:0;background:#f4f4ec;color:#181715;font:16px/1.5 FunnelSans,system-ui}
+main{max-width:1240px;margin:auto;padding:20px}h1{font:500 34px FunnelDisplay,system-ui;margin:0 0 10px}
+canvas{width:100%;border-radius:10px;display:block;background:#252421}
+.layout{display:grid;grid-template-columns:2fr 1fr;gap:22px}section,.bar{background:white;padding:20px;border:1px solid #d9d8cf;border-radius:12px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+button,a{font:inherit;font-weight:600;border:0;background:#39372a;color:white;padding:10px 15px;border-radius:7px;cursor:pointer;text-decoration:none}
+button:disabled{opacity:.45;cursor:default}
+#cue{font-size:19px}#state{color:#4c4a3f}video{width:100%;max-height:60vh}video[hidden],a[hidden]{display:none}
+#stop{background:#a13535}.notice{color:#645f53}#clock{font-variant-numeric:tabular-nums;margin-left:auto}
+@media(max-width:880px){.layout{grid-template-columns:1fr}#cue{font-size:16px}}
+</style>
+<main><h1>Record your technical walkthrough</h1>
+<p class="notice">Read the cue in your own words. Select Next scene as you finish each point. The video includes the screen on the left and your camera in the corner. These notes stay outside the recording.</p>
+<div class="layout"><canvas width="1920" height="1080"></canvas>
+<section><b id="scene"></b><p id="cue"></p><p id="state" role="status">Camera and microphone are off.</p></section></div>
+<div class="bar"><button id="back">Previous</button><button id="next">Next scene</button><button id="camera">Enable camera and mic</button><button id="start" disabled>Record from start</button><button id="stop" disabled>Finish</button><a id="save" hidden>Download</a><span id="clock">00:00</span></div>
+<p>Open in desktop Chrome. Allow both devices, check the inset, then record. Use left and right arrow keys to navigate. Finish stops the devices. Review and download the result before closing the page. Nothing uploads automatically.</p>
+<video id="playback" controls hidden></video>
+<video id="face" muted playsinline hidden></video>
+</main>
+<script>
+const model=__BUNDLE__;
+const get=id=>document.getElementById(id);
+const canvas=document.querySelector("canvas"),ctx=canvas.getContext('2d');
+const scene=model.scenes;
+const images={};
+let position=0,live=null,recorder=null,started=0,parts=[],url=null;
+function write(t,x,y,size,color,max=1400,serif=false,bold=500){
+ ctx.fillStyle=color;ctx.font=bold+" "+size+"px "+(serif?"FunnelDisplay,system-ui":"FunnelSans,system-ui");ctx.fillText(t,x,y,max)
+}
+function draw(){
+ const s=scene[position], ink="#181715",brass="#e3d756";
+ ctx.fillStyle=ink;ctx.fillRect(0,0,1920,1080);
+ write("ClauseTrace",58,80,52,"#ffffff",330,true);
+ write("TECHNICAL WALKTHROUGH    /    "+String(position+1).padStart(2,"0"),400,77,21,brass,520,false,630);
+ ctx.fillStyle="#686451";ctx.fillRect(60,111,1800,3);ctx.fillStyle=brass;
+ ctx.fillRect(60,111,1800*(position+1)/scene.length,3);
+ write(s.title,60,200,62,"#ffffff",1750,true);
+ const img=images[s.image];
+ ctx.save();
+ ctx.beginPath();ctx.roundRect(58,244,1390,775,20);ctx.clip();
+ ctx.fillStyle=img?"#e8e8e3":"#181715";ctx.fillRect(58,244,1390,775);
+ if(img){
+  const width=img.width, top=s.top||0, height=Math.min(s.height||img.height,img.height-top);
+  const scale=Math.min(1390/width,775/height);
+  ctx.drawImage(img,0,top,width,height,58+(1390-width*scale)/2,244+(775-height*scale)/2,width*scale,height*scale);
+ }else{
+  const lines=s.lines;
+  write(s.file,96,306,27,brass,1280,false,620);
+  ctx.font="27px ui-monospace, Menlo, monospace";
+  for(let i=0;i<lines.length;i++){
+   ctx.fillStyle=lines[i].startsWith("$")?brass:"#f8f5ed";
+   ctx.fillText(lines[i],94,382+i*Math.min(52,594/lines.length),1310);
+  }
+ }
+ ctx.restore();
+ let y=300;
+ for(const line of s.side){write(line,1500,y,31,y===300?brass:"#edece4",360,false,y===300?640:430);y+=50}
+ if(live&&get('face').readyState>=2){
+  const face=get('face'),size=Math.min(face.videoWidth,face.videoHeight);
+  ctx.save(); ctx.beginPath();ctx.arc(1672,832,176,0,Math.PI*2);ctx.clip();
+  ctx.translate(1672,832);ctx.scale(-1,1);
+  ctx.drawImage(face,(face.videoWidth-size)/2,(face.videoHeight-size)/2,size,size,-176,-176,352,352);ctx.restore();
+ }
+}
+function show(n){
+ position=Math.max(0,Math.min(n,scene.length-1));
+ get("scene").textContent=(position+1)+" of "+scene.length+" · "+scene[position].title;
+ get("cue").textContent=scene[position].cue;
+ get("back").disabled=position===0;get("next").disabled=position===scene.length-1;
+ draw();
+}
+function off(){
+ live?.getTracks().forEach(t=>t.stop());live=null;get("face").srcObject=null;
+ get('start').disabled=true;get('camera').disabled=false;get('stop').disabled=true;
+}
+get("camera").onclick=async()=>{
+ try{
+  get("camera").disabled=true;
+  live=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true},video:{width:{ideal:1280},height:{ideal:720}}});
+  get('face').srcObject=live;await get('face').play();
+  get('state').textContent="Preview on. Check your face and microphone before recording.";
+  get("start").disabled=false;get('stop').disabled=false;
+ }catch(e){off();get("state").textContent="Both camera and microphone are required. "+e.message;}
+};
+get("start").onclick=()=>{
+ try{
+  if(!live||!live.getAudioTracks().length||!live.getVideoTracks().length)return;
+  show(0);parts=[];
+  const stream=canvas.captureStream(24);
+  stream.addTrack(live.getAudioTracks()[0]);
+  const mimeType=["video/mp4;codecs=avc1.42002a,mp4a.40.2","video/webm;codecs=vp9,opus","video/webm"].find(t=>MediaRecorder.isTypeSupported(t));
+  recorder=new MediaRecorder(stream,{mimeType,videoBitsPerSecond:5500000});
+  recorder.ondataavailable=e=>{if(e.data.size)parts.push(e.data)};
+  recorder.onstop=()=>{
+    stream.getTracks().forEach(t=>t.stop());
+    if(url)URL.revokeObjectURL(url);
+    const type=recorder.mimeType;
+    url=URL.createObjectURL(new Blob(parts,{type})); get('playback').src=url;get('playback').hidden=false;
+    get('save').href=url;get('save').download="ClauseTrace-walkthrough."+(type.includes("mp4")?"mp4":"webm");
+    get('save').hidden=false;get("state").textContent="Recording stopped. Review your video before sharing.";
+  };
+  recorder.start(1000);started=Date.now();get('start').disabled=true;
+  get('state').textContent="Recording your screen sequence, camera and microphone.";
+ }catch(e){off();get('state').textContent="Could not start recording. "+e.message}
+};
+get("stop").onclick=()=>{
+ if(recorder?.state==="recording")recorder.stop();
+ off();get("state").textContent="Camera and microphone are off.";
+};
+get("back").onclick=()=>show(position-1);get("next").onclick=()=>show(position+1);
+window.onkeydown=e=>{if(e.key==="ArrowRight")show(position+1);if(e.key==="ArrowLeft")show(position-1)};
+window.onpagehide=off;
+async function load(){
+ await document.fonts.ready;
+ for(const key of Object.keys(model.images)){
+  const img=new Image();img.src=model.images[key];await img.decode();images[key]=img;
+ }
+ show(0);
+ setInterval(()=>{
+  if(!live)return;
+  draw();
+  if(recorder?.state==="recording"){
+    const t=Math.floor((Date.now()-started)/1000);
+    get('clock').textContent=String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0")
+  }
+ },1000/24);
+ document.body.dataset.ready="true";
+}
+load();
+</script>
+</html>

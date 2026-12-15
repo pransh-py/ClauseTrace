@@ -1,0 +1,19 @@
+{
+  "benchmark/__init__.py": "caad31c350aef0f87304df59d0199496dbf0ee1d28c6c1f32b4e361d70ee0c80",
+  "benchmark/common.py": "34cbd0b8af459618faa37aee75cb937071d1379269dc0a77a2b8b0ca81c23b7b",
+  "benchmark/pins.json": "3fe171393a37a52a6134db66f1f7eda9891c4ab86d0d2fed0838ed9cbdc322c4",
+  "benchmark/prepare.py": "4725362d8368192808c21780c9acdafdd22725a5046396f273861100a5d7cc83",
+  "benchmark/run.py": "0444a7063f78ef9585efc712470ba994eb49b6436441bda1fece97ffa23aa323",
+  "benchmark/score.py": "0ba86efdff22b6565834e6db6cda034b52eb097aa97d998a46799c6b46ebc51b",
+  "clausetrace/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "clausetrace/answer.py": "6407580b4524568de3fe3adb63a85ed802c95a6065a14b89695543839aea75fe",
+  "clausetrace/config.py": "682e898c87b65a4fa0eba290d5aee29448a6517e4e042a61d1bd880bbf97cdaa",
+  "clausetrace/engine.py": "98f78e348b0732e85c74978e3dcc8b253f10ada71f3de348ea072a556f082a2d",
+  "clausetrace/graph.py": "663ddf2495c6601a7b2867840d4a04d0929bd90aef907ec159af512eda83475b",
+  "clausetrace/models.lock.json": "9f18491692664f180003f688bc54e305fc198df975f457d4fb6851a01ac02e17",
+  "clausetrace/prepare.py": "f7cc9dc8213ab6659db8042e0723877215c8d0191db41fd6083a3dffe9ee26d6",
+  "clausetrace/retrieval.py": "dcb3248bf201fe088a8790eec7ae611c556976a737deab600a7e2b7403c29a1f",
+  "compose.yaml": "10c6818d551660fd603b2da508d3b30050bbc049e6cae4836cfa4bf0999e87fb",
+  "requirements.txt": "4b715968082ae591ca97ed72078ee45df8f7a04063c7509ddae9cd57d4a6129d",
+  "scripts/freeze.py": "81e57091dc2891d202f8e66b88eef158b461a70f87f19510ac14443ebab54c4d"
+}

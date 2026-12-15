@@ -1,0 +1,46 @@
+.changeFiles,.trackHead,.rowTools,#includeFiles>div,.requestItem>summary,.path{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.changeFiles .quiet{padding:10px 12px}
+#impact{margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid var(--line);scroll-margin-top:24px}
+.trackHead{margin-bottom:6px}
+.trackHead h2{margin:0}
+.trackHead span,.requestStatus{font-size:14px;font-weight:500}
+.requestItem{border-top:1px solid var(--line);margin-top:14px;overflow-wrap:anywhere}
+.requestItem>summary{text-align:left;padding:16px 0 9px;flex-wrap:nowrap}
+.requestItem>summary:before{content:"+";font:20px var(--font-mono)}
+.requestItem[open]>summary:before{content:"−"}
+.requestItem>summary>span:first-child{display:grid;gap:4px;flex:1;min-width:0}
+.requestItem summary span span{font-weight:400;color:var(--muted);font-size:15px}
+.requestStatus{border-radius:6px;background:var(--pale);padding:6px 10px;max-width:46%}
+.requestItem[data-status=changed] .requestStatus{background:var(--selected)}
+.requestItem[data-status=review] .requestStatus,.attention{color:var(--rose)}
+.attention{margin-top:10px}
+.changeText{margin-top:18px}
+.path,.rowTools{justify-content:flex-start;gap:10px}
+.rowTools{gap:22px}
+.rowTools button:last-child{color:var(--muted)}
+.wording{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.wording>div{padding:14px;background:var(--pale);border-left:3px solid var(--line);line-height:1.48}
+.wording>div+div{border-color:var(--brass)}
+.wording strong{font-size:14px;display:block;margin-bottom:6px}
+.groundList p{font-size:15px;line-height:1.5}
+#options{max-height:300px;overflow:auto;margin-bottom:14px}
+#ask #recipientFields label{font:500 16px var(--font-text);letter-spacing:normal}
+#ask #recipientFields>label{margin-top:12px}
+#ask #options label{display:flex;gap:14px;padding:12px 4px;cursor:pointer;border-top:1px solid var(--line)}
+#options strong,#options span{display:block;overflow-wrap:anywhere}
+#options strong{margin-bottom:6px;font-size:14px}
+#options label span span{font-weight:400;line-height:1.45}
+#options label input{height:20px;min-height:20px;flex:none;width:20px;margin:2px 0;accent-color:var(--ink)}
+#grounds p,#recipientFields>p{margin:4px 0 12px}
+#includeFiles h3{margin:22px 0 5px}
+#includeFiles>div{flex-wrap:nowrap;border-bottom:1px solid var(--line);font-size:15px}
+#includeFiles span{overflow-wrap:anywhere}
+#includeFiles button{flex:none}
+#impact button:hover,#includeFiles button:hover{text-decoration-thickness:2px}
+@media(max-width:660px){.wording{grid-template-columns:1fr}.requestItem>summary{gap:8px}.requestStatus{font-size:13px}.changeFiles{width:100%;gap:6px}.changeFiles .btn{flex:1}}
+
+.wording mark{background:#e9e9df;color:inherit;font-weight:600}
+.wording>div+div mark{background:var(--selected)}
+#options label>span{min-width:0}
+#options input[type=checkbox]{margin:2px 0;flex:0 0 20px}
+#impact:focus-visible{outline-offset:4px}

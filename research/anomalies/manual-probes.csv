@@ -1,0 +1,6 @@
+question,manual_evidence,bge_ranks,dense_found,near_found,lead_found,hybrid_found,both_found
+"Can HPE's diligence team tell its purchasing team about a problem it found in Nimble's software? If so, what else must HPE do?",53 54 55,1 1 1,53 54 55,53 54 55,53 54 55,53 54 55,53 54 55
+We found a bug during the deal review. Can we flag it to procurement and move on?,53 54 55,1 1 1,53 54 55,53 54 55,53 54 55,53 54 55,53 54 55
+"Under Section 9, what notice follows a disclosure of confidential information to HPE's purchasing associates?",53 54 55,1 1 1,53 54 55,53 54 55,53 54 55,53 54 55,53 54 55
+"After talks end, must HPE immediately destroy all confidential records, or can some be kept?",57 58,1 1,57 58,57 58,57 58,57 58,57 58
+May an employee use a confidential detail they intentionally memorized after they lose access to the files?,46 47 48 49 50 51,3 3 3 1 1 1,46 47 48 49 50 51,46 47 48 49 50 51,46 47 48 49 50 51,46 47 48 49 50 51,46 47 48 49 50 51

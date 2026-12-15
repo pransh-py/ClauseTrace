@@ -1,0 +1,17 @@
+{
+  "benchmark": false,
+  "changed": 14848,
+  "comparisons": 4096,
+  "edges": 10,
+  "fixture": "Calpine example with five fictional requests",
+  "interpretation": "Traversal compared with full recomputation of the same rules. No accuracy or savings claim.",
+  "missed": 0,
+  "rechecked": 17408,
+  "request_checks": 20480,
+  "roles": [
+    "purchaser"
+  ],
+  "scope": "All consent and purpose subsets with and without closing, from and back to the empty base.",
+  "unaffected_rechecked": 2560,
+  "unrelated_roles": []
+}

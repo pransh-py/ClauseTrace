@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<meta name="theme-color" content="#e8e8e3">
+<title>ClauseTrace</title>
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/funnel-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/funnel-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/identity.css">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/overview.css">
+<script type="module" src="/assets/overview.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap frame top">
+    <a class="skip" href="#review">Skip to requests</a>
+    <a class="brand" href="/"><img src="/assets/mark.svg" alt="" width="32" height="32">ClauseTrace</a>
+    <nav aria-label="Main">
+      <a href="/?view=sources">Sources</a>
+      <a href="/?view=check">Claims</a>
+      <a href="/?view=notice">Notices</a>
+      <a href="/assets/study/index.html">Benchmark</a>
+    </nav>
+    <a class="btn" href="/?view=desk">Open review</a>
+  </div>
+</header>
+<main id="review" tabindex="-1">
+<section aria-labelledby="matter" data-enter>
+ <div class="wrap frame">
+  <h1 id="matter">Calpine’s six-plant sale</h1>
+  <div class="casebook">
+    <div id="cases" role="group" aria-label="Fictional file requests">Loading requests…</div>
+    <article id="reading" aria-label="Selected request" aria-live="polite"></article>
+  </div>
+  <details id="timeline">
+    <summary>Timeline</summary>
+    <ol>
+      <li><time datetime="2014-02-26">26 Feb 2014</time>Calpine buys a plant in Texas in a separate transaction.</li>
+      <li><time datetime="2014-07-02">2 Jul 2014</time><a href="/?view=desk&amp;request=H05">H05 precedes closing by one day.</a></li>
+      <li><time datetime="2014-07-03">3 Jul 2014</time>Calpine completes the sale to NatGen Southeast Power.</li>
+    </ol>
+  </details>
+  <details id="benchmark">
+    <summary>ContractNLI</summary>
+    <div id="scores"></div>
+    <a class="plain" href="/assets/study/index.html">View results</a>
+  </details>
+ </div>
+</section>
+</main>
+</body>
+</html>

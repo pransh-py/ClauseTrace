@@ -1,0 +1,39 @@
+.top{justify-content:space-between}
+.study{max-width:990px;display:grid;grid-template-columns:minmax(0,1fr);gap:24px;padding-top:58px;margin-bottom:60px}
+.study h1{font-size:clamp(38px,5vw,72px);letter-spacing:-.05em;line-height:1.04}
+.study p{max-width:78ch;line-height:1.55}
+.study h1+p{font-size:19px;max-width:70ch}
+.study h2{font-size:29px;font-weight:400}
+.study section>p,.study section>.flex{margin-top:14px}
+.study code{overflow-wrap:anywhere;white-space:normal;font-size:13px}
+.study .finding{max-width:100%;padding:12px 0 12px 22px;border-left:3px solid var(--brass);font-size:21px;margin-top:8px}
+.paired{display:grid;grid-template-columns:1fr 1fr;margin:8px 0 0;background:var(--ink);color:var(--paper);border-radius:14px}
+.padded{padding:28px}
+.paired section+section{border-left:1px solid #ffffff30}
+.paired .note{color:#d9d7c8}
+.paired h2{font-size:18px;font-weight:400}
+.paired .delta{font:400 44px/1 var(--font-display);letter-spacing:-.04em;color:#e4d957;font-variant-numeric:tabular-nums}
+.score-table{margin:12px 0 18px;border-block:1px solid #c7c5bc}
+.score-table table{width:100%;border-collapse:collapse;font-size:16px;font-variant-numeric:tabular-nums}
+.score-table caption{text-align:left;padding:28px 0 20px;font:400 24px var(--font-display);letter-spacing:-.025em}
+.score-table td,.score-table th{padding:13px 16px;text-align:right;border-top:1px solid #d0cec3;font-weight:400}
+.score-table th:first-child{text-align:left;padding-left:0;font-weight:500}
+.score-table td:last-child,.score-table th:last-child{background:var(--selected)}
+.score-table tbody tr:first-child td{font-size:20px;font-weight:500}
+.study>section.padded{background:var(--paper);border:1px solid var(--line);border-radius:12px}
+.study>section:last-child{padding-top:18px}
+@media(max-width:950px){.top{padding-bottom:12px}}
+@media(max-width:650px){
+ .top .quiet{font-size:14px}
+ .study{gap:16px;padding-top:30px}
+ .study h1+p,.study .finding{font-size:17px}
+ .paired{grid-template-columns:1fr}
+ .paired section+section{border-left:0;border-top:1px solid #ffffff30}
+ .study .padded{padding:20px}
+ .score-table table{font-size:14px;table-layout:fixed}
+ .score-table th:first-child{width:30%}
+ .score-table td,.score-table th{padding:10px 3px;overflow-wrap:anywhere}
+ .score-table tbody tr:first-child td{font-size:16px}
+ .score-table tr:nth-last-child(-n+2) td{font-size:12px}
+}
+@media(max-width:380px){.score-table tr:nth-last-child(-n+2) td{font-size:10px}.score-table table{font-size:13px}.score-table tbody tr:first-child td{font-size:14px}.top .quiet{font-size:12px}}

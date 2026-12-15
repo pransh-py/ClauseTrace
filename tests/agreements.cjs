@@ -1,0 +1,54 @@
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const site=process.env.CT_SITE||'http://127.0.0.1:8047/';
+const sample=(text,name)=>({name,mimeType:'text/plain',buffer:Buffer.from(text)});
+const original=sample('Bilateral confidentiality agreement effective April 12, 2021\nSection 3. Destruction. Copies must be destroyed within 30 days after receipt.\nSection 4. Notices must be in writing.','Mutual NDA.txt');
+const revision=sample('Amendment effective January 1, 2023\nSection 3 is hereby replaced in its entirety with the following: Copies must be destroyed within 60 days after receipt.','Retention amendment.txt');
+const out='.local/agreements/';
+fs.mkdirSync(out,{recursive:true});
+(async()=>{
+ const b=await chromium.launch({channel:'chrome',args:['--disable-gpu']});
+ try{
+ const p=await b.newPage();
+ const errors=[];p.on('pageerror',e=>errors.push(e.message));
+ await p.goto(site+'agreements');
+ const snap=async(label,width)=>{
+   await p.setViewportSize({width,height:width<600?844:920});
+   await p.evaluate(async()=>{await document.fonts.ready;await Promise.all(document.getAnimations().map(a=>a.finished))});
+   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),label+' overflow '+width);
+   await p.screenshot({path:out+label+'-'+width+'.png',fullPage:label!=='open'});
+ };
+ await p.getByRole('heading',{name:'Review an NDA'}).waitFor({timeout:3000});
+ for(const w of [1440,1024,820,768,390,320])await snap('open',w);
+ const [picker]=await Promise.all([p.waitForEvent('filechooser'),p.locator('#choose').click()]);
+ await picker.setFiles(original);
+ await p.locator('#changes').setInputFiles(revision);
+ await p.locator('#start').click();
+ await p.locator('#reviewView').waitFor();
+ assert.match(await p.locator('#reading').innerText(),/60 days/);
+ assert.match(await p.locator('#reading').innerText(),/30 days/);
+ for(const w of [1440,1024,820,768,390,320])await snap('timeline',w);
+ await p.locator('#obligations summary').click();
+ await p.getByRole('button',{name:'Notice references (1)'}).click();
+ assert.match(await p.locator('#reading').innerText(),/Notices must be/);
+ await p.locator('#obligations summary').click();
+ await p.locator('#mode').selectOption('request');
+ assert(await p.locator('#who').isVisible());
+ await p.locator('#mode').selectOption('question');
+ await p.locator('#cutoff').fill('2022-08-10');
+ await p.getByRole('button',{name:'Update',exact:true}).click();
+ await p.locator('#timeline').getByText(/future/).waitFor();
+ assert(!await p.locator('#index').getByText(/60 days/).isVisible());
+ await p.locator('#catalog summary').click();
+ await p.locator('#filter').fill('30 days');
+ await p.locator('#index button').click();
+ assert.match(await p.locator('#reading').innerText(),/active/);
+ await p.locator('#end').click();
+ await p.getByText('Review ended.',{exact:true}).waitFor();
+ assert.equal(await p.locator('body').textContent().then(s=>s.includes('60 days')),false);
+ assert.equal(await p.locator('#base').inputValue(),'');
+ assert.deepEqual(errors,[]);
+ console.log('Passed desktop and phone upload, earlier date, search, source and end review');
+ }finally{await b.close()}
+})().catch(e=>{console.error(e.message);process.exitCode=1});
